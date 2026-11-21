@@ -165,3 +165,5 @@ T048 DONE locally: review the general tutorial at /tutorial.html.
 T052 DONE locally: tutorial resources and workbook files renamed, source pin rebuilt, experiment and navigation checks passed.
 
 T054 DONE. Published 2.0.1, verified all five public archive digests and build receipts, and ran the public tutorial and download checks on preview and production. Both release branches enforce pull requests and required checks. The earlier website publisher and shared credential are retired.
+
+T055 DONE. Tested both website destinations through real pushes to the new development branch and the protected production branch. Use qutes2.0-dev for the next preview and merge the reviewed change into qutes2.0 to go live.
