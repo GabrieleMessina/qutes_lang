@@ -319,3 +319,5 @@ Use tutorial for the shared resource folder and workbook for the website rendere
 D110 (user). Publish five patched 2.0.1 archives on a new release and retain the earlier release URLs. Use protected pull requests for both release branches.
 
 D111 (user). Website pushes and merges to qutes2.0 publish to production. Use qutes2.0-dev for automatic preview. Pull requests validate, and the merge triggers the destination deployment.
+
+D112 (user). Scan Python and GitHub Actions on qutes2.0 and retain JavaScript scanning on development. Preserve main coverage during the move from repository-wide default setup to a workflow.

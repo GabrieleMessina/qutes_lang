@@ -19,3 +19,5 @@ The live workbook uses 17 chapters and three optional extensions. It runs bounde
 For compiler development, use Python 3.12 or 3.13 in a virtual environment and run `python tools/check.py -q`. For website development, run `npm ci`, build with `python scripts/build.py`, serve `dist/` and run `npm test`. The 50-example tour and editable study experiments live in this repository.
 
 For the next patch, merge through the protected branches, verify the portable build from the final compiler revision, then pin the website to that revision. Push website work to `qutes2.0-dev` for automatic preview, then merge into the protected `qutes2.0` branch for automatic production deployment. Each push builds and tests its own artifact, deploys to its branch's Firebase project and runs the hosted tutorial and download checks.
+
+CodeQL uses the branch-aware workflow on qutes2.0, development and main. Verify future changes against the destination branch's analysis categories.
