@@ -990,3 +990,5 @@ Expanded the single-source documentation across first use, types, control flow, 
 Implemented a production-branch Wiki publication workflow and generated the initial Wiki revision 44d06e2. It replaces the old features pages and footer with the canonical manual. Repeated generation produced no diff.
 
 Removed the five superseded 2.0.0 archives and their checksum list, and six Latest Build binaries. Compared the 2.0.0 notes before and after removal. Expanded the existing CodeQL language matrix for the shipped editor sources.
+
+Added compile-only circuit accounting from wire intervals, source regions and labeled search lowering. CLI and browser use one basis decomposition and synthesis path.

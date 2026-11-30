@@ -491,23 +491,30 @@ class Lowerer:
             return tuple(gates)
 
         access = gather(element)
-        compute = access + body
         preparation = uniform_index(indices, count, expression.span)
-        gates = list(preparation)
+        gates = []
+
+        def emit(sequence, phase, call=-1, uncompute=False):
+            gates.extend(replace(g, search_phase=phase, search_id=owner.id,
+                                 oracle_call=call, search_uncompute=uncompute) for g in sequence)
+
+        emit(preparation, "preparation")
         oracle_occurrences = []
         for alpha, beta in phases:
             oracle_occurrences.append((len(gates) + len(access), False))
-            gates.extend(compute)
-            gates.append(Gate("phase", (flag,), angle=beta, span=expression.span))
+            emit(access, "collection access")
+            emit(body, "predicate", len(oracle_occurrences) - 1)
+            emit([Gate("phase", (flag,), angle=beta, span=expression.span)], "amplification")
             oracle_occurrences.append((len(gates), True))
-            gates.extend(inverse(compute))
-            gates.extend(inverse(preparation))
-            gates.append(Gate("x", (indices[0],), span=expression.span))
-            gates.append(Gate("phase", (indices[0],), controls=tuple((b, False) for b in indices[1:]),
-                              angle=-alpha, span=expression.span))
-            gates.append(Gate("x", (indices[0],), span=expression.span))
-            gates.extend(preparation)
-        gates.extend(gather(visible))
+            emit(inverse(body), "predicate", len(oracle_occurrences) - 1, uncompute=True)
+            emit(inverse(access), "collection access", uncompute=True)
+            emit(inverse(preparation), "amplification")
+            emit([Gate("x", (indices[0],), span=expression.span),
+                  Gate("phase", (indices[0],), controls=tuple((b, False) for b in indices[1:]),
+                       angle=-alpha, span=expression.span),
+                  Gate("x", (indices[0],), span=expression.span)], "amplification")
+            emit(preparation, "amplification")
+        emit(gather(visible), "collection access")
         operation_start = len(self.scheduler.operations)
         self.scheduler.initialize_replayable(owner, tuple(gates), zero_workspace=work)
         # Preserve the oracle's source tree for every forward/inverse invocation.
@@ -547,6 +554,8 @@ class Lowerer:
         if expression.type.name == "qustring":
             self.lengths[owner.id] = expression.shape
         self.searches.append({"entries": count, "oracle_calls": 2 * len(phases),
+                              "storage_id": owner.id, "operation_start": operation_start,
+                              "operation_end": operation_start + len(gates),
                               "failure_probability": self.config.search_failure_probability,
                               "retained_index_qubits": index_width, "workspace_qubits": len(work),
                               "algorithm": "yoder-low-chuang", "access": "linear-controlled-copy"})
@@ -669,6 +678,8 @@ class Lowerer:
                 kind, label = None, ""
                 if statement.op == "scope" and statement.operator == "function":
                     kind, label = "function", statement.source_name
+                elif statement.op == "scope":
+                    kind, label = "block", statement.operator or "block"
                 elif statement.op == "if":
                     kind, label = "if", "if"
                 elif statement.op == "assign":

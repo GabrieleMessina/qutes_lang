@@ -22,7 +22,7 @@ def verify(archive, work, commit):
     else:
         with zipfile.ZipFile(archive) as reader:
             reader.extractall(work)
-    folder, = work.glob("qutes-2.0.1-*")
+    folder, = work.glob("qutes-2.0.2-*")
     installed = work / "Relocated Qutes CLI"
     folder.rename(installed)
     exe = installed / ("qutes.exe" if os.name == "nt" else "qutes")
@@ -46,7 +46,7 @@ def verify(archive, work, commit):
             raise AssertionError(f"Unexpected wildcard warning from {args}: {result.stderr}")
         return result.stdout
 
-    assert cli("--version").strip() == "2.0.1"
+    assert cli("--version").strip() == "2.0.2"
     assert (installed / "licenses/Python-LICENSE.txt").stat().st_size > 100
     receipt = json.loads((installed / "build-info.json").read_text(encoding="utf-8"))
     assert receipt["compiler_commit"] == receipt["packaging_commit"] == commit
@@ -55,7 +55,7 @@ def verify(archive, work, commit):
     for name, version in {"pillow": "13.0.0", "fonttools": "4.68.0", "pip": "26.2",
                           "setuptools": "84.1.0"}.items():
         assert inventory[name] == version, (name, inventory.get(name))
-    assert receipt["version"] == receipt["dependencies"]["qutes-lang"] == "2.0.1"
+    assert receipt["version"] == receipt["dependencies"]["qutes-lang"] == "2.0.2"
     bell = installed / "examples/bell.qut"
     assert "QW0001" not in cli("check", bell, "--json")
     assert "QW0001" in cli("check", bell, "--alphabet", "AB?", "--json")
@@ -63,6 +63,12 @@ def verify(archive, work, commit):
     def run(source):
         return json.loads(cli("run", source, "--shots", "64", "--seed", "17", "--json"))["outcomes"]
 
+    bell_report = json.loads(cli("explain", bell, "--resources", "--t-count", "--json"))["resource_report"]
+    assert bell_report["totals"]["two_qubit_gates"] == 1 and bell_report["synthesis"]["t_count"] == 0
+    rotation = project / "rotation.qut"
+    rotation.write_text("qubit a=false; phase(a,0.4); return measure(a);")
+    t_count = json.loads(cli("explain", rotation, "--t-count", "--json"))["resource_report"]["synthesis"]["t_count"]
+    assert isinstance(t_count, int) and t_count > 0
     counts = run(bell)
     assert {tuple(row["value"]) for row in counts} == {(False, False), (True, True)}, counts
     assert sum(row["count"] for row in counts) == 64

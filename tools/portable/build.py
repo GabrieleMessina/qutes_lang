@@ -14,7 +14,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-VERSION = "2.0.1"
+VERSION = "2.0.2"
 COMMIT = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 
 
@@ -79,6 +79,7 @@ def build(output):
         # Keep the compiler-era program and credits, and use this packaging revision’s defaults.
         shutil.copyfile(ROOT / "examples/language/qutes.toml", examples / "qutes.toml")
         for dest, source in ((examples / "bell.qut", "examples/language/41_bell_gates.qut"),
+                             (examples / "search.qut", "examples/language/32_search_numbers.qut"),
                              (folder / "LICENSE", "LICENSE"), (folder / "CITATION.cff", "CITATION.cff")):
             dest.write_bytes(subprocess.check_output(["git", "show", f"{COMMIT}:{source}"], cwd=ROOT))
         copy_notices(folder)

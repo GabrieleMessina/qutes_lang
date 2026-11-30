@@ -183,3 +183,5 @@ Review the full local reference before publishing the language revision and webs
 For future manual revisions, review the Wiki publication run after merge; use its manual dispatch on qutes2.0 for an explicit resync.
 
 For editor changes, inspect the JavaScript/TypeScript, Python and Actions results in CodeQL. For current native downloads use the six assets on tag 2.0.1.
+
+Resources release: verify browser/native report equality and five packaged executables before promoting the final website pin.
