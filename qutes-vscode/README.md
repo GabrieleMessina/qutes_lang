@@ -1,4 +1,5 @@
 # Qutes for VS Code
+Write, run, and debug programs in the [Qutes programming language](https://qutes-lang.org/) directly in VS Code.
 
 Open a `.qut` file and click **Run and Debug** in the sidebar (F5). With a line breakpoint or the launch option `stopOnEntry`, you can follow one simulated shot. With no breakpoint, F5 runs the selected number of shots on Aer. **Run Without Debugging** (Ctrl+F5 on Windows and Linux) always runs on Aer. Both show measurements in the Debug Console. The toolbar's **Run Qutes File** shows results in the Qutes output channel.
 
@@ -18,7 +19,7 @@ if (alice) { not(bob); }
 return [measure(alice), measure(bob)];
 ```
 
-Only matching pairs should appear. [Learn Qutes](https://qutes-lang.web.app/tutorial)
+Only matching pairs should appear. [Learn Qutes](https://qutes-lang.org/tutorial)
 
 ## Step through the Bell example
 
