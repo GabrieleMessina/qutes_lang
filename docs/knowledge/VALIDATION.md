@@ -868,3 +868,13 @@ GitHub REST release reads for tags 2.0.0, latest, and 2.0.1 returned 0, 0, and 6
 User-program tests (Windows 11, Python 3.12.16). `python tools/check.py -q` passed 1,119 tests, including 18 user-suite regressions. The visualization suite reported one Pillow deprecation warning. Installed the local wheel with `python -I -m pip install --no-index --no-build-isolation --no-deps .` in a separate environment reusing the pinned backend dependencies. `python -I tools/verify_install.py` passed, including the isolated test command, Qiskit/Aer execution and schema-5 rebinding. Invoking the installed qutes.exe on registers.toml returned status 1 and identified the starter’s unset high qubit.
 
 Website verification against f9ac839 on Windows. Built with `npm ci` and `python scripts/build.py` using the local Git archive. `python tests/verify_workbook.py` passed 16 experiments and 72 variants. `python tests/test_engine.py` passed both Qiskit comparisons. All 19 Node website tests passed with Playwright and QUTES_EXPORT_PYTHON set to the isolated Qiskit/Aer interpreter, including Chromium, Firefox, WebKit and runnable downloads. All four starter/solution reports matched the API, including expected and actual evidence. Checks ran on loopback.
+
+The focused compiler suite passed 20 tests covering relative phase, resource ownership, search and width. The first full run exposed three diagram marker regressions. Transparent lexical blocks restore those diagram markers.
+
+## Parameterized circuit experiments
+
+The initial feature branch passed 1,057 tests on Windows with Python 3.13.5, ANTLR 4.13.2, Qiskit 2.3.0 and Aer 0.17.2. The pinned ANTLR regeneration check passed with workspace-local TEMP and TMP. The observable example ran five angles per basis at 4,096 shots. At zero angle the measured Z expectation was 1.000 ideally and 0.800 with 10% symmetric readout error.
+
+After integration with 2.0.2, `python tools/check.py -q tests/test_circuit_parameters.py` passed all 27 cases on Windows with Python 3.13.5. The pinned parser regeneration check and `python examples/observable_sweep.py` also passed. The additional cases verify generic resource counts for controlled symbolic rotations and the concrete-input diagnostics for the standalone exporter and source debugger.
+
+On Windows with Python 3.12.16, `python tools/check.py -q tests/test_program_suite.py tests/test_circuit_parameters.py tests/test_resource_report.py` passed all 66 tests after the merge. Qiskit emitted three deprecation warnings.

@@ -185,3 +185,9 @@ For future manual revisions, review the Wiki publication run after merge; use it
 For editor changes, inspect the JavaScript/TypeScript, Python and Actions results in CodeQL. For current native downloads use the six assets on tag 2.0.1.
 
 User-program tests (DONE). Language tests, installed CLI, and both browser exercise edits are verified locally. Integration requires publishing the compiler revision before the companion website can fetch its source archive remotely.
+
+Resources release: verify browser/native report equality and five packaged executables before promoting the final website pin.
+
+## Parameterized circuit experiments
+
+Implemented source parameters, native symbolic Qiskit export, ordered ideal/noisy sweeps, JSON bindings and the observable example.

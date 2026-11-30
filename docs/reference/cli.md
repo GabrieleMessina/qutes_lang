@@ -25,6 +25,8 @@ qutes run bell.qut --shots 64 --seed 17
 
 Use `--inputs FILE.json` for declared inputs and `--config FILE.toml` to select project settings. `--json` produces machine-readable results or diagnostics. The default CLI run requests 1024 shots. A fixed seed is useful for repeating a run in the same backend environment.
 
+For source-attributed costs and synthesis, see [Circuit resources](resources.md).
+
 ## Inspect a circuit
 
 `check`, `explain`, `build` and `run` accept diagram flags. A drawing represents the circuit for the bound inputs.

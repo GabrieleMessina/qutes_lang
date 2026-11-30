@@ -100,6 +100,9 @@ def standalone_source(compilation, *, default_shots=64):
     program = compilation.program
     if type(default_shots) is not int or not 1 <= default_shots <= program.config.max_simulation_shots:
         raise ValueError("Invalid default shot count")
+    if compilation.metadata.get("parameters"):
+        raise ValueError("Standalone playground export requires a concrete program. "
+                         "Use qutes build to export a parameterized Qiskit module.")
     helpers = set()
     decoder = _decoder_lines(program.result, helpers)
     lines = [

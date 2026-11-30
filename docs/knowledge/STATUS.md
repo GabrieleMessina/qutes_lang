@@ -1,5 +1,13 @@
 # Current status
 
+## Parameterized circuit experiments
+
+Qutes source can declare `param float` values for native parameterized Qiskit circuits. Both the Python API and CLI-generated modules expose symbolic gates and ordered ideal/noisy sweeps. See the [contract](../spec/circuit-parameters.md) and [observable example](../../examples/observable_sweep.py).
+
+## Resources 2.0.2
+
+The independent Resources candidate adds compile-only analysis, source attribution, explicit basis metrics, and optional Clifford+T synthesis. The portable release and playground must share the verified compiler revision. See the [resource reference](../reference/resources.md).
+
 [Qutes 2.0.1](https://github.com/GabrieleMessina/qutes_lang/releases/tag/2.0.1) distributes the CLI for Windows x64, macOS ARM64 and x64, and Linux ARM64 and x64. All five archives use compiler commit `1c560fd`, Python 3.12.16, Pillow 13.0.0, fontTools 4.68.0, and the ABC example alphabet. The [2.0.0 release](https://github.com/GabrieleMessina/qutes_lang/releases/tag/2.0.0) retains its release notes and points users to 2.0.1. Its superseded assets and the six binaries attached to the historical Latest Build prerelease were removed.
 
 - [Tutorial](https://qutes-lang.web.app/tutorial), [playground](https://qutes-lang.web.app/play) and [platform downloads](https://qutes-lang.web.app/downloads).
@@ -42,4 +50,4 @@ The GitHub Wiki home and all 14 public reference topics now mirror the Markdown 
 
 This feature branch adds exact user-program tests and the registers and Qiskit tutorial suites. See [user-program tests](../reference/program-tests.md) for the CLI, API, and bounds.
 
-The companion website branch builds its editor and tutorial from the pinned source archive. The feature is local. Its branch base was the released 2.0 line at 6f934f8; the remote-tracking branch advanced during verification.
+The companion website branch builds its editor and tutorial from the pinned source archive. The feature is local. It includes the qutes2.0 changes through 659a57b. Resource checks can count unbound parameterized circuits. Exact simulation requires concrete circuit parameters.

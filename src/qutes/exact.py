@@ -19,6 +19,8 @@ class ExactLimit(ValueError):
 
 
 def evolve(program, *, observe=None, max_work=8_000_000):
+    if program.parameter_steps:
+        raise ExactLimit("Exact simulation requires concrete circuit parameters.")
     width = program.qubit_count
     if width > min(12, program.config.max_simulation_qubits):
         raise ExactLimit(f"circuit needs {width} wires; exact limit is {min(12, program.config.max_simulation_qubits)}")

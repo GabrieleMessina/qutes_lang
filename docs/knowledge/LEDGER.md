@@ -994,3 +994,11 @@ Removed the five superseded 2.0.0 archives and their checksum list, and six Late
 Backported bounded measurement-branch evolution for project test manifests on the 2.0 line. Implemented decoded outputs, correlations, cleanup boundaries, register inspection, equivalence and compiler resource checks. The registers starter and solution return the same value, so the suite also checks the high qubit.
 
 Verified the companion website against the local compiler implementation commit f9ac839. The two starters failed their respective learning objectives and both solutions passed. Complete reports matched between the packaged browser grader and the CLI API for all four programs.
+
+Added compile-only circuit accounting from wire intervals, source regions and labeled search lowering. CLI and browser use one basis decomposition and synthesis path.
+
+## Parameterized circuit experiments
+
+The parser treats `param` contextually. Construction records shared arithmetic expressions as references to earlier steps. In-memory and CLI-generated circuits emit native Qiskit parameters. Each sweep validates every point, transpiles once and decodes each experiment in order. Integrated the shared Qiskit emitter and search-gate metadata from the 2.0.2 branch.
+
+Merged origin/qutes2.0 through 659a57b into the user-program tests branch. Exact checks now report an unbound circuit parameter as not evaluated and allow resource assertions in the same case to finish.

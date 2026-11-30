@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 REPO = "GabrieleMessina/qutes_lang"
-TAG = "2.0.1"
+TAG = "2.0.2"
 TARGETS = [
     ("Windows x64", "windows-x64.zip", "Windows Server 2022 x64"),
     ("macOS Apple Silicon", "macos-arm64.zip", "macOS 15 ARM64"),

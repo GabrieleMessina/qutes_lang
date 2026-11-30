@@ -42,6 +42,14 @@ def test_decode_merges_feedforward_branches_and_checks_types():
     assert len(rows[0]["actual"]["distribution"]) == 1
 
 
+def test_resource_check_survives_an_unbound_circuit_parameter():
+    source = "param float theta; qubit q=false; phase(q,theta); return measure(q);"
+    output, cost = grade(source, ["result=false", "max_resources={physical_qubits=1}"])
+    assert output["status"] == "not evaluated"
+    assert "concrete circuit parameters" in output["error"]
+    assert cost["status"] == "passed"
+
+
 def test_each_resource_at_and_beyond_its_limit():
     costs = compile_source(BELL).metadata["resources"]
     for name in suite.METRICS:

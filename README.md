@@ -5,7 +5,7 @@
 
 Qutes is a strongly typed quantum programming language that compiles to Qiskit circuits. You can write a conditional using a qubit, add two quantum integers, or search a collection. The compiler tracks temporary qubits, uncomputes them when it can prove cleanup is safe, and reuses the freed circuit wires.
 
-[Qutes website](http://qutes-lang.org/) · [Open the playground](http://qutes-lang.org/play#bell) · [Follow the tutorial](http://qutes-lang.org/tutorial) · [Install Qutes for VS Code](https://marketplace.visualstudio.com/items?itemName=GabrieleMessina.qutes) · [Download the Qutes 2.0.1 CLI](http://qutes-lang.org/downloads)
+[Qutes website](http://qutes-lang.org/) · [Open the playground](http://qutes-lang.org/play#bell) · [Follow the tutorial](http://qutes-lang.org/tutorial) · [Install Qutes for VS Code](https://marketplace.visualstudio.com/items?itemName=GabrieleMessina.qutes) · [Download the Qutes 2.0.2 CLI](http://qutes-lang.org/downloads)
 
 ## Try a Bell pair
 
@@ -38,7 +38,7 @@ Install **Qutes** by **Gabriele Messina** from the Extensions view in desktop VS
 
 ## Run the portable CLI
 
-Choose the download for **Windows x64**, **macOS Apple Silicon or Intel**, or **Linux x64 or ARM64**. Extract the entire archive and open a terminal in the folder containing the executable. Python, Qiskit Aer, and circuit-image support are bundled, so you can run the example offline. [Downloads and first-run instructions](http://qutes-lang.org/downloads) · [Release files and checksums](https://github.com/GabrieleMessina/qutes_lang/releases/tag/2.0.1)
+Choose the download for **Windows x64**, **macOS Apple Silicon or Intel**, or **Linux x64 or ARM64**. Extract the entire archive and open a terminal in the folder containing the executable. Python, Qiskit Aer, and circuit-image support are bundled, so you can run the example offline. [Downloads and first-run instructions](http://qutes-lang.org/downloads) · [Release files and checksums](https://github.com/GabrieleMessina/qutes_lang/releases/tag/2.0.2)
 
 **Windows PowerShell**
 
@@ -87,6 +87,44 @@ qutes run examples/language/41_bell_gates.qut --shots 64
 ```
 
 A core install (`python -m pip install .`) supports checking and Python generation. The CLI's `qutes build` export uses the Qutes backend when run separately. The playground's Python download runs with just Qiskit and Aer. [Generated-module API](docs/guide.md)
+
+## Parameterized Qiskit circuits
+
+Declare late-bound angles in Qutes. Both `compile_source(source).build()` and the module
+written by `qutes build phase.qut -o phase_circuit.py` produce an unbound Qiskit circuit.
+
+```qutes
+param float theta;
+qubit q = false;
+hadamard(q);
+phase(q, theta);
+hadamard(q);
+return measure(q);
+```
+
+```python
+from math import pi
+from qiskit import transpile
+from qiskit_aer import AerSimulator
+from phase_circuit import build, run_sweep
+
+circuit, layout = build()
+compiled = transpile(circuit, AerSimulator(), optimization_level=0)
+theta = compiled.get_parameter("theta")
+bound = compiled.assign_parameters({theta: pi})
+rows = run_sweep([{"theta": pi}, {"theta": 0}, {"theta": pi}], shots=256, seed=7)
+```
+
+Each row has `bindings` and a decoded `result`, in input order. Use `bind(values).build()`
+for a bound circuit and its result decoder, or `bind(values).run()` for one decoded execution.
+On the command line, `qutes run phase.qut --bindings point.json` accepts a JSON object
+such as `{"theta": 0.5}`. Ordinary `input` declarations still take their values from
+`inputs` or `--inputs` at compilation.
+
+The [observable sweep](examples/observable_sweep.py) estimates two Pauli observables and
+compares ideal and noisy Aer results. Run `python examples/observable_sweep.py` with the
+backend dependencies installed. See the [language contract](docs/spec/circuit-parameters.md)
+for supported parameter expressions and binding rules.
 
 ## Contribute
 

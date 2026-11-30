@@ -18,6 +18,8 @@
 
 ## Tools
 
+- [Circuit resources](reference/resources.md) — compare width, peak, gate costs and synthesis.
+
 - [Editing and debugging](reference/editors.md) — playground and VS Code controls, breakpoints and state inspection.
 - [Command-line reference](reference/cli.md) — check, run, build, explain, parse, analyze and construct.
 - [Inputs and configuration](reference/configuration.md) — JSON inputs, project settings, encodings and resource limits.

@@ -1,7 +1,9 @@
 grammar Qutes;
 
-program: (function | statement | inputDeclaration)* EOF;
+program: (function | statement | inputDeclaration | circuitParameter)* EOF;
 inputDeclaration: 'input' type IDENT ';';
+// A soft keyword keeps existing identifiers named param valid.
+circuitParameter: {self._input.LT(1).text == 'param'}? IDENT type name=IDENT ';';
 function: type IDENT '(' parameters? ')' block;
 parameters: parameter (',' parameter)*;
 parameter: modifier='mut'? type IDENT;

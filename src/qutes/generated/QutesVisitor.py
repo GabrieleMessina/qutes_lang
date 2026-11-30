@@ -19,6 +19,11 @@ class QutesVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by QutesParser#circuitParameter.
+    def visitCircuitParameter(self, ctx:QutesParser.CircuitParameterContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by QutesParser#function.
     def visitFunction(self, ctx:QutesParser.FunctionContext):
         return self.visitChildren(ctx)
