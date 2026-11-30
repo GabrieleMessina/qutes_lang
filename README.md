@@ -24,6 +24,10 @@ return [measure(alice), measure(bob)];
 
 Every shot returns a matching pair, either `[false, false]` or `[true, true]`. Try inserting `not(bob);` immediately before `return` and run again. Now the two measurements disagree on every shot. Open **Circuit** to see the extra gate, or **Qiskit Python** to download your edited circuit as a Python program you can run with Qiskit and Aer. [Bell source](examples/language/41_bell_gates.qut)
 
+## Test your own programs
+
+From a checkout with the test runner, run `python tools/qutes.py test my-suite.toml`. Use `--json` for per-assertion feedback. Start with the [suite format and runnable exercises](docs/reference/program-tests.md).
+
 ## Run and debug in VS Code
 
 Install **Qutes** by **Gabriele Messina** from the Extensions view in desktop VS Code. Version **2.0.6** includes the compiler and Qiskit Aer, so you can work offline after installation. VS Code selects the package for Windows x64, macOS Intel or Apple Silicon, or Linux x64 or ARM64. [Qutes on the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=GabrieleMessina.qutes)

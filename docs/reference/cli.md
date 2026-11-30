@@ -11,6 +11,7 @@ Run `qutes COMMAND FILE.qut`. If you extracted a portable folder, use `./qutes` 
 | `explain` | Reports allocations, snapshots, cleanup and estimated resources. |
 | `build` | Writes a Python module. Use `-o FILE.py` to choose its path. |
 | `run` | Executes shots and reports decoded return values and their counts. |
+| `test SUITE.toml` | Grades user programs against a [declarative test suite](program-tests.md). |
 
 ## Check and run a file
 

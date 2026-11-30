@@ -27,6 +27,7 @@
     },
     {
       "id": "registers",
+      "graded": true,
       "title": "Numbers and strings",
       "experiment": "register",
       "question": "How can moving a single 1 turn the number one into two?",
@@ -90,6 +91,7 @@
     },
     {
       "id": "qiskit",
+      "graded": true,
       "title": "Programming in Qiskit",
       "experiment": "pair",
       "question": "How can you tell whether an exported circuit still runs your edited program?",

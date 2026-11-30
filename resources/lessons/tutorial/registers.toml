@@ -1,0 +1,11 @@
+[[case]]
+name = "Numbers and strings"
+source = "programs/register.qut"
+
+[[case.assert]]
+label = "The return order gives [false, true]."
+result = [false, true]
+
+[[case.assert]]
+label = "The swap leaves the high qubit set."
+basis = { register = "high", value = true }

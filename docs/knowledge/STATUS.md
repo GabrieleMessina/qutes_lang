@@ -39,3 +39,5 @@ Local public documentation preview starts with docs/README.md and docs/reference
 The local public manual now includes 14 reference topics. Source lives under docs/reference with docs/README.md as the navigation index. It is ready for website review.
 
 The GitHub Wiki home and all 14 public reference topics now mirror the Markdown manual. Edit docs/README.md and docs/reference/ on qutes2.0 for ongoing publication.
+
+This feature branch adds exact user-program tests and the registers and Qiskit tutorial suites. See [user-program tests](../reference/program-tests.md) for the CLI, API, and bounds.

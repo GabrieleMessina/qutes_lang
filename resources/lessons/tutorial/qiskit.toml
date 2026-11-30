@@ -1,0 +1,14 @@
+[[case]]
+name = "Programming in Qiskit"
+source = "programs/pair.qut"
+
+[[case.assert]]
+label = "The two Qutes return bits disagree."
+correlation = { left = 0, right = 1, relation = "different" }
+
+[[case.assert]]
+label = "Each opposite pair has ideal probability 1/2."
+distribution = [
+    { value = [false, true], probability = 0.5 },
+    { value = [true, false], probability = 0.5 },
+]

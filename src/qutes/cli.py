@@ -50,6 +50,9 @@ def argument_parser():
     parser = argparse.ArgumentParser(prog="qutes", description="Compile and run high-level quantum programs")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
+    suite = commands.add_parser("test", help="grade user programs against a TOML test suite")
+    suite.add_argument("source", type=Path, metavar="SUITE.toml")
+    suite.add_argument("--json", action="store_true", help="emit a structured test report")
     descriptions = {
         "check": "validate types, staging, resource bounds, and automatic cleanup",
         "build": "write a readable Qiskit Python module",
@@ -155,6 +158,14 @@ def main(arguments: list[str] | None = None) -> int:
         except (ValueError, TypeError) as error:
             parser.error(str(error))
     try:
+        if options.command == "test":
+            from qutes.suite import render_report, suite_file
+            try:
+                report = suite_file(options.source)
+            except (OSError, UnicodeError) as error:
+                raise diagnostic("Q0001", f"cannot read UTF-8 suite: {error}", options.source) from None
+            print(json_text(report) if options.json else render_report(report))
+            return 0 if report["passed"] else 1
         try:
             with options.source.open(encoding="utf-8", newline="") as stream:
                 source = stream.read()
