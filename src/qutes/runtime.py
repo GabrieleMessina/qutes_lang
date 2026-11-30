@@ -25,7 +25,10 @@ class ResultLayout:
 def result_from_data(data):
     type_ = ir.Type(**data["type"])
     value = data.get("value")
-    if data["op"] == "literal":
+    if data["op"] == "parameter_value":
+        from qutes.parameters import ParameterRef
+        value = ParameterRef(**value)
+    elif data["op"] == "literal":
         value = from_data(value, type_)
     return Result(ir.Type(**data["type"]), data["op"],
                   tuple(result_from_data(argument) for argument in data.get("arguments", ())),
@@ -58,8 +61,7 @@ def checked_build(factory, layout):
         fail(layout, "Q5002", f"circuit construction failed: {error}")
 
 
-def execute(build_circuit, layout: ResultLayout, *, shots=1024, seed=None):
-    """Preflight before importing/allocating a simulator; aggregate decoded shots."""
+def validate_run(layout, shots, seed):
     config = CompilerConfig.resolve(layout.metadata["config"])
     if type(shots) is not int or not 1 <= shots <= config.max_simulation_shots:
         fail(layout, "Q4001", f"shots must be between 1 and {config.max_simulation_shots}")
@@ -68,39 +70,63 @@ def execute(build_circuit, layout: ResultLayout, *, shots=1024, seed=None):
     resources = layout.metadata["resources"]
     if resources["allocated_qubits"] > config.max_simulation_qubits:
         fail(layout, "Q4001", f"circuit needs {resources['allocated_qubits']} qubits; simulation limit is {config.max_simulation_qubits}")
-    if not resources["measurement_bits"]:
-        outcomes = [{"value": layout.decode(0), "count": shots, "probability": 1.0}]
-        backend = "classical-output"
-        versions = {}
+    return config
+
+
+def decoded_counts(counts, layout, shots):
+    combined = {}
+    for memory, count in counts.items():
+        value = layout.decode(int(memory.replace(" ", ""), 2))
+        key = json_text(value)
+        if key not in combined:
+            combined[key] = {"value": value, "count": 0}
+        combined[key]["count"] += count
+    return [{**combined[key], "probability": combined[key]["count"] / shots} for key in sorted(combined)]
+
+
+def assign(circuit, bindings):
+    if not circuit.parameters:
+        return circuit.copy()
+    return circuit.assign_parameters({p: bindings[p.name] for p in circuit.parameters}, inplace=False)
+
+
+def execute_points(build_circuit, template_layout, points, *, shots, seed, noise_model=None):
+    """Each point supplies a validated binding and its specialized result decoder."""
+    config = validate_run(template_layout, shots, seed)
+    if not points:
+        return []
+    if not template_layout.metadata["resources"]["measurement_bits"]:
+        outcomes = [[{"value": layout.decode(0), "count": shots, "probability": 1.0}]
+                    for _, layout in points]
+        backend, versions = "classical-output", {}
     else:
         try:
             from qiskit import transpile
             from qiskit_aer import AerSimulator
         except ImportError as error:
-            fail(layout, "Q5001", f"Qiskit/Aer is unavailable; install qutes-lang[backend]: {error}")
+            fail(template_layout, "Q5001", f"Qiskit/Aer is unavailable; install qutes-lang[backend]: {error}")
         try:
-            circuit = build_circuit()
-            simulator = AerSimulator(method="statevector", max_parallel_threads=1)
-            compiled = transpile(circuit, simulator, optimization_level=0, seed_transpiler=seed)
+            simulator = AerSimulator(method="statevector", max_parallel_threads=1, noise_model=noise_model)
+            compiled = transpile(build_circuit(), simulator, optimization_level=0, seed_transpiler=seed)
             if compiled.num_qubits > config.max_simulation_qubits:
-                fail(layout, "Q4001", f"transpiled circuit needs {compiled.num_qubits} qubits; simulation limit is {config.max_simulation_qubits}")
-            result = simulator.run(compiled, shots=shots, seed_simulator=seed).result()
+                fail(template_layout, "Q4001", f"transpiled circuit needs {compiled.num_qubits} qubits; simulation limit is {config.max_simulation_qubits}")
+            circuits = [assign(compiled, bindings) if compiled.num_parameters else compiled for bindings, _ in points]
+            result = simulator.run(circuits, shots=shots, seed_simulator=seed).result()
             if not result.success:
-                fail(layout, "Q5002", f"simulation failed: {result.status}")
-            combined = {}
-            for memory, count in result.get_counts().items():
-                value = layout.decode(int(memory.replace(" ", ""), 2))
-                key = json_text(value)
-                if key not in combined:
-                    combined[key] = {"value": value, "count": 0}
-                combined[key]["count"] += count
-            outcomes = [{**combined[key], "probability": combined[key]["count"] / shots} for key in sorted(combined)]
-            backend = "qiskit-aer/statevector"
+                fail(template_layout, "Q5002", f"simulation failed: {result.status}")
+            outcomes = [decoded_counts(result.get_counts(index), layout, shots)
+                        for index, (_, layout) in enumerate(points)]
+            backend = "qiskit-aer/statevector" if noise_model is None else "qiskit-aer/statevector-noisy"
             from qutes.compiler import dependency_versions
             versions = dependency_versions()
         except DiagnosticError:
             raise
         except Exception as error:
-            fail(layout, "Q5002", f"backend execution failed: {error}")
-    return {"outcomes": outcomes, "execution": {"shots": shots, "seed": seed, "backend": backend,
-                                                "dependency_versions": versions}, "build": layout.metadata}
+            fail(template_layout, "Q5002", f"backend execution failed: {error}")
+    return [{"outcomes": values, "execution": {"shots": shots, "seed": seed, "backend": backend,
+             "dependency_versions": versions}, "build": layout.metadata}
+            for values, (_, layout) in zip(outcomes, points, strict=True)]
+
+
+def execute(build_circuit, layout: ResultLayout, *, shots=1024, seed=None):
+    return execute_points(build_circuit, layout, [({}, layout)], shots=shots, seed=seed)[0]

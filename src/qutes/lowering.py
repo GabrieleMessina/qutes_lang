@@ -22,6 +22,7 @@ from qutes.search import schedule, uniform_index
 from qutes.provenance import Region, SourceMapping, Register, expression_kind, registers
 from qutes.values import EncodedString, SignedInteger, TextEncoding
 from qutes.wires import ZeroCertificate, WireAllocation
+from qutes.parameters import ExpressionStep
 from qutes.preparation import gates as preparation_gates
 
 
@@ -37,6 +38,8 @@ class Result:
     capacity: int | None = None
 
     def decode(self, memory: int):
+        if self.op == "parameter_value":
+            raise ValueError("bind the circuit parameters before decoding this float result")
         if self.op == "literal":
             return list(self.value) if self.type.array else self.value
         if self.op == "snapshot":
@@ -127,9 +130,12 @@ class Program:
     logical_program: Program | None = None
     wire_allocation: WireAllocation | None = None
 
+    parameter_steps: tuple[ExpressionStep, ...] = ()
+
     def to_qiskit(self):
         from qutes.qiskit_backend import emit_operations
-        return emit_operations(self.qubit_count, self.classical_bit_count, self.operations, registers=self.registers)
+        return emit_operations(self.qubit_count, self.classical_bit_count, self.operations, registers=self.registers,
+                               parameter_steps=self.parameter_steps)
 
 
 class Lowerer:
@@ -856,6 +862,7 @@ class Lowerer:
                             for item in scheduler.storages)
         return Program(self.config, tuple(scheduler.operations), scheduler.qubit_count,
                        scheduler.classical_bit_count, allocations, tuple(scheduler.events), result,
+                       parameter_steps=self.program.parameter_steps,
                        searches=tuple(self.searches), regions=tuple(scheduler.regions),
                        source_mappings=tuple(self.source_mappings),
                        registers=registers(allocations, self.source_mappings, scheduler.classical_bit_count),

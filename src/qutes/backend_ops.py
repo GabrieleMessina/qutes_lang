@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+from qutes.parameters import ParameterRef
 from qutes.gates import Gate
 
 
@@ -12,7 +13,7 @@ class Application:
     inputs: tuple[int, ...] = ()
     controls: tuple[tuple[int, bool], ...] = ()
     inverse: bool = False
-    angle: float = 0.0
+    angle: float | ParameterRef = 0.0
 
     @property
     def qubits(self):

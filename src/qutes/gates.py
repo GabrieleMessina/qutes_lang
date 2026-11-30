@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 import math
 
+from qutes.parameters import ParameterRef
 from qutes.classical import Predicate
 from qutes.diagnostics import Span
 
@@ -24,7 +25,7 @@ class Gate:
     span: Span | None = None
     classical_controls: tuple[tuple[int, bool], ...] = ()
     conditions: tuple[tuple[Predicate, bool], ...] = ()
-    angle: float = 0.0
+    angle: float | ParameterRef = 0.0
 
     def __post_init__(self):
         if self.kind not in {"x", "h", "copy", "add", "add_constant", "rotate", "ry", "phase", "swap"}:
@@ -51,7 +52,10 @@ class Gate:
             raise ValueError("control values must be Boolean")
         if type(self.amount) is not int:
             raise ValueError("operation amount must be an integer")
-        if type(self.angle) not in (int, float) or not math.isfinite(self.angle):
+        if isinstance(self.angle, ParameterRef):
+            if self.kind not in {"phase", "ry"}:
+                raise ValueError("symbolic angle requires an angle gate")
+        elif type(self.angle) not in (int, float) or not math.isfinite(self.angle):
             raise ValueError("operation angle must be finite")
         if any(type(bit) is not int or bit < 0 or type(value) is not bool
                for bit, value in self.classical_controls):

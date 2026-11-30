@@ -1,0 +1,12 @@
+// Measure the output of H phase(theta) H in the Z or Y basis.
+param float theta;
+input bool measureY;
+qubit q = false;
+hadamard(q);
+phase(q, theta);
+hadamard(q);
+if (measureY) {
+    phase(q, -pi / 2);
+    hadamard(q);
+}
+return measure(q);

@@ -295,3 +295,5 @@ D101 (user): publish the corrected first-run defaults under new asset names on r
 D102 (user, active): the only uploaded 2.0.0 release assets should be the five revision r2 native platforms and one checksum file. This supersedes the asset retention part of D101. Keep all website changes local until the owner approves publication.
 
 D103 (user, active): publish the reviewed website from qutes2.0 to production. Offer the five r2 native archives and retire the old site-hosted teaching ZIP. Delete obsolete implementation branches in both repositories after checking ancestry and open pull requests.
+
+D104 (user, active). Declare symbolic scalar floats in Qutes and preserve their names as native Qiskit parameters in both build paths. Gate expressions and scalar float returns can depend on these values. Existing construction inputs determine circuit structure. Schema 6 adds the symbolic schedule and result binding contract to generated modules.

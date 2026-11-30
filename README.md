@@ -129,6 +129,44 @@ copy. Parameters default to read-only; `mut` grants caller-visible updates.
 `readonly` prevents writes through a binding and allows explicit measurement.
 See tour examples 40–50 for preparation, QFT, teleportation, slices and indexing.
 
+## Parameterized Qiskit circuits
+
+Declare late-bound angles in Qutes. Both `compile_source(source).build()` and the module
+written by `qutes build phase.qut -o phase_circuit.py` produce an unbound Qiskit circuit.
+
+```qutes
+param float theta;
+qubit q = false;
+hadamard(q);
+phase(q, theta);
+hadamard(q);
+return measure(q);
+```
+
+```python
+from math import pi
+from qiskit import transpile
+from qiskit_aer import AerSimulator
+from phase_circuit import build, run_sweep
+
+circuit, layout = build()
+compiled = transpile(circuit, AerSimulator(), optimization_level=0)
+theta = compiled.get_parameter("theta")
+bound = compiled.assign_parameters({theta: pi})
+rows = run_sweep([{"theta": pi}, {"theta": 0}, {"theta": pi}], shots=256, seed=7)
+```
+
+Each row has `bindings` and a decoded `result`, in input order. Use `bind(values).build()`
+for a bound circuit and its result decoder, or `bind(values).run()` for one decoded execution.
+On the command line, `qutes run phase.qut --bindings point.json` accepts a JSON object
+such as `{"theta": 0.5}`. Ordinary `input` declarations still take their values from
+`inputs` or `--inputs` at compilation.
+
+The [observable sweep](examples/observable_sweep.py) estimates two Pauli observables and
+compares ideal and noisy Aer results. Run `python examples/observable_sweep.py` with the
+backend dependencies installed. See the [language contract](docs/spec/circuit-parameters.md)
+for supported parameter expressions and binding rules.
+
 ## Development and verification
 
 Inside an activated virtual environment:

@@ -1,5 +1,7 @@
 # Current status
 
+On `feature/parameterized-circuit-sweeps`, Qutes source can declare `param float` values for native parameterized Qiskit circuits. Both build paths and ordered ideal/noisy sweeps passed the full local suite (V045). The [contract](../spec/circuit-parameters.md) and [observable example](../../examples/observable_sweep.py) are ready for branch review.
+
 GitHub release `2.0.0` distributes the full CLI for Windows x64, macOS ARM64 and x64, and Linux ARM64 and x64. The five r2 archives use compiler commit 0367b52 and ship ABC as the default example alphabet. The earlier Git tag `2.0` identifies merge 6bc0ecf on `qutes2.0`. Its second parent e1c78a8 brings in all 30 original rewrite commits; its tree matches first parent d4410ae. The 2.0.0 release uses package version 2.0.0, language contract 0.4 and artifact schema 5. The original MIT license, citation and publication credits are retained.
 
 - [Release and downloads](https://github.com/GabrieleMessina/qutes_lang/releases/tag/2.0.0)

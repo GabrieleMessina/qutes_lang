@@ -45,7 +45,9 @@ def _merge_stage(expressions) -> ir.Stage:
     stages = {expression.stage for expression in expressions}
     if ir.Stage.QUANTUM in stages:
         return ir.Stage.QUANTUM
-    return ir.Stage.RUNTIME if ir.Stage.RUNTIME in stages else ir.Stage.STATIC
+    if ir.Stage.RUNTIME in stages:
+        return ir.Stage.RUNTIME
+    return ir.Stage.PARAMETER if ir.Stage.PARAMETER in stages else ir.Stage.STATIC
 
 
 class Checker:
@@ -107,18 +109,26 @@ class Checker:
                 self.type(parameter.type)
         self.scopes = [{}]
         inputs = []
+        circuit_parameters = []
         for statement in self.source.statements:
-            if isinstance(statement, (ast.Declaration, ast.Input)):
+            if isinstance(statement, (ast.Declaration, ast.Input, ast.CircuitParameter)):
                 type_ = self.type(statement.type)
                 if isinstance(statement, ast.Input) and type_.quantum:
                     self.fail("Q2001", "inputs must be classical data", statement)
-                value = ir.Expression(statement.span, type_, ir.Stage.QUANTUM if type_.quantum else ir.Stage.STATIC, "global")
-                symbol = self.declare(statement.name, type_, value, statement, readonly=getattr(statement, "readonly", False))
+                stage = ir.Stage.QUANTUM if type_.quantum else ir.Stage.STATIC
+                if isinstance(statement, ast.CircuitParameter):
+                    if type_ != ir.Type("float"):
+                        self.fail("Q2001", "circuit parameters require scalar float type", statement)
+                    stage = ir.Stage.PARAMETER
+                value = ir.Expression(statement.span, type_, stage, "global")
+                symbol = self.declare(statement.name, type_, value, statement, readonly=isinstance(statement, ast.CircuitParameter) or getattr(statement, "readonly", False))
                 self.global_symbols[statement.name] = symbol
                 self.global_ids.add(symbol.id)
                 self.scopes[0][statement.name].initialized = False
                 if isinstance(statement, ast.Input):
                     inputs.append(symbol)
+                elif isinstance(statement, ast.CircuitParameter):
+                    circuit_parameters.append(symbol)
         script = ast.Function(self.source.span, ast.TypeRef(self.source.span, "void"), "$script", (),
                               ast.Block(self.source.span, self.source.statements))
         self.functions["$script"] = script
@@ -141,7 +151,7 @@ class Checker:
                                for p in function.parameters)
             self.function_instance(function.name, parameters)
         return ir.Program(self.source.span, self.config, (*self.instances.values(), entry), entry.key,
-                          globals=tuple(self.global_symbols.values()), inputs=tuple(inputs))
+                          globals=tuple(self.global_symbols.values()), inputs=tuple(inputs), circuit_parameters=tuple(circuit_parameters))
 
     def check_calls(self):
         graph = {name: [] for name in self.functions}
@@ -347,6 +357,8 @@ class Checker:
                 if item.type.array or item.type.name == "void":
                     self.fail("Q2001", "nested and void arrays are not supported", child)
                 elements.append(item)
+            if any(item.stage == ir.Stage.PARAMETER for item in elements):
+                self.fail("Q2003", "array elements and preparation weights cannot depend on circuit parameters", node)
             type_ = ir.Type(element_type.name, True)
             stage = ir.Stage.QUANTUM if type_.quantum else _merge_stage(elements)
             result = self.make(node, type_, stage, "array", tuple(elements), shape=len(elements),
@@ -446,6 +458,8 @@ class Checker:
 
     def binary(self, node, left, right):
         operator = node.operator
+        if ir.Stage.PARAMETER in {left.stage, right.stage} and operator not in {"+", "-", "*", "/"}:
+            self.fail("Q2003", f"circuit parameters cannot be used with {operator!r}; use them in float arithmetic or phase angles", node)
         if operator == "..":
             self.require_static_integer(left, node.left, "range start")
             self.require_static_integer(right, node.right, "range end")
@@ -540,8 +554,8 @@ class Checker:
             for index, argument in enumerate(node.arguments):
                 if name == Builtin.PHASE and index == 1:
                     value = self.expression(argument, ir.Type("float"))
-                    if value.stage != ir.Stage.STATIC:
-                        self.fail("Q2003", "phase angle must be known during construction", argument)
+                    if value.stage not in {ir.Stage.STATIC, ir.Stage.PARAMETER}:
+                        self.fail("Q2003", "phase angle requires a construction value or circuit parameter", argument)
                 else:
                     value = self.expression(argument)
                     if value.type != ir.Type("qubit"):
@@ -691,10 +705,11 @@ class Checker:
         if isinstance(node, ast.Block):
             block = self.block(node)
             return ir.Statement(node.span, "block", blocks=(block,)), block.returns
-        if isinstance(node, ast.Input):
+        if isinstance(node, (ast.Input, ast.CircuitParameter)):
             binding = self.scopes[0][node.name]
             binding.initialized = True
-            return ir.Statement(node.span, "input", symbol=binding.symbol), False
+            op = "circuit_parameter" if isinstance(node, ast.CircuitParameter) else "input"
+            return ir.Statement(node.span, op, symbol=binding.symbol), False
         if isinstance(node, ast.Declaration):
             type_ = self.type(node.type)
             value = self.expression(node.initializer, type_, allow_prepare=True)
@@ -725,6 +740,8 @@ class Checker:
                 right = self.expression(node.value)
                 proxy = ast.Binary(node.span, node.operator[0], node.target, node.value)
                 value = self.binary(proxy, target, right)
+            if isinstance(node.target, ast.Index) and value.stage == ir.Stage.PARAMETER:
+                self.fail("Q2003", "array elements cannot depend on circuit parameters", node)
             # RHS calls can replace the shared global analysis environment.
             binding = self.mutable_target(node.target)
             if target.type.array and self.dynamic_depth:
