@@ -866,3 +866,9 @@ Ran tools/publish_wiki.py GabrieleMessina/qutes_lang artifacts/wiki-publication 
 GitHub REST release reads for tags 2.0.0, latest, and 2.0.1 returned 0, 0, and 6 uploaded assets respectively after removal. The original 2.0.0 notes compared equal. Inspect the three Analyze jobs in the CodeQL run for each qutes2.0 revision.
 
 The focused compiler suite passed 20 tests covering relative phase, resource ownership, search and width. The first full run exposed three diagram marker regressions. Transparent lexical blocks restore those diagram markers.
+
+## Parameterized circuit experiments
+
+The initial feature branch passed 1,057 tests on Windows with Python 3.13.5, ANTLR 4.13.2, Qiskit 2.3.0 and Aer 0.17.2. The pinned ANTLR regeneration check passed with workspace-local TEMP and TMP. The observable example ran five angles per basis at 4,096 shots. At zero angle the measured Z expectation was 1.000 ideally and 0.800 with 10% symmetric readout error.
+
+After integration with 2.0.2, `python tools/check.py -q tests/test_circuit_parameters.py` passed all 27 cases on Windows with Python 3.13.5. The pinned parser regeneration check and `python examples/observable_sweep.py` also passed. The additional cases verify generic resource counts for controlled symbolic rotations and the concrete-input diagnostics for the standalone exporter and source debugger.

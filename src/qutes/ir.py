@@ -13,6 +13,7 @@ from qutes.support import Support
 
 class Stage(StrEnum):
     STATIC = "construction"
+    PARAMETER = "circuit-parameter"
     QUANTUM = "quantum"
     RUNTIME = "runtime-classical"
 
@@ -115,6 +116,7 @@ class Program:
     cleanup_verified: bool = False
     globals: tuple[Symbol, ...] = ()
     inputs: tuple[Symbol, ...] = ()
+    circuit_parameters: tuple[Symbol, ...] = ()
 
 
 def to_dict(value: Any) -> Any:

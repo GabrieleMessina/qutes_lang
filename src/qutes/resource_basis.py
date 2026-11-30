@@ -3,20 +3,29 @@ from itertools import combinations
 from math import pi
 
 
+from qutes.parameters import ParameterRef
+
+
 VERSION = "qutes-h-x-rz-cx/1"
+
+
+def scaled_angle(angle, divisor):
+    # An unbound rotation has a known gate footprint but no numeric synthesis angle.
+    return None if isinstance(angle, ParameterRef) else angle / divisor
 
 
 def phase_on_ones(bits, angle):
     """Expand a conjunction as a signed sum of parities, up to global phase."""
-    if not angle:
+    if angle == 0:
         return
-    scale = angle / (1 << (len(bits) - 1))
+    scale = scaled_angle(angle, 1 << (len(bits) - 1))
+    reverse = None if scale is None else -scale
     for size in range(1, len(bits) + 1):
         for subset in combinations(bits, size):
             target = subset[-1]
             for bit in subset[:-1]:
                 yield "cx", (bit, target), 0
-            yield "rz", (target,), scale if size % 2 else -scale
+            yield "rz", (target,), scale if size % 2 else reverse
             for bit in reversed(subset[:-1]):
                 yield "cx", (bit, target), 0
 
@@ -35,7 +44,7 @@ def flip(controls, target):
 def ry(target, angle):
     yield "rz", (target,), -pi / 2
     yield "h", (target,), 0
-    yield "rz", (target,), angle
+    yield "rz", (target,), None if isinstance(angle, ParameterRef) else angle
     yield "h", (target,), 0
     yield "rz", (target,), pi / 2
 
@@ -62,9 +71,9 @@ def basis(application):
     elif kind == "ry" and not controls:
         yield from ry(target, application.angle)
     elif kind == "ry":
-        yield from ry(target, application.angle / 2)
+        yield from ry(target, scaled_angle(application.angle, 2))
         yield from flip(controls, target)
-        yield from ry(target, -application.angle / 2)
+        yield from ry(target, scaled_angle(application.angle, -2))
         yield from flip(controls, target)
     elif kind == "swap":
         other = targets[1]

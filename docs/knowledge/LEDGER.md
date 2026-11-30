@@ -992,3 +992,7 @@ Implemented a production-branch Wiki publication workflow and generated the init
 Removed the five superseded 2.0.0 archives and their checksum list, and six Latest Build binaries. Compared the 2.0.0 notes before and after removal. Expanded the existing CodeQL language matrix for the shipped editor sources.
 
 Added compile-only circuit accounting from wire intervals, source regions and labeled search lowering. CLI and browser use one basis decomposition and synthesis path.
+
+## Parameterized circuit experiments
+
+The parser treats `param` contextually. Construction records shared arithmetic expressions as references to earlier steps. In-memory and CLI-generated circuits emit native Qiskit parameters. Each sweep validates every point, transpiles once and decodes each experiment in order. Integrated the shared Qiskit emitter and search-gate metadata from the 2.0.2 branch.

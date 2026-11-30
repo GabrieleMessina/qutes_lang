@@ -36,14 +36,14 @@ def configuration(options):
         raise diagnostic("Q0002", f"invalid configuration: {error}", path or "<options>") from None
 
 
-def input_values(options):
-    path = getattr(options, "inputs", None)
+def input_values(options, field="inputs"):
+    path = getattr(options, field, None)
     if path is None:
         return {}
     try:
         return load_json(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, ValueError) as error:
-        raise diagnostic("Q0003", f"invalid input file: {error}", path) from None
+        raise diagnostic("Q0003", f"invalid {field} file: {error}", path) from None
 
 
 def argument_parser():
@@ -91,6 +91,7 @@ def argument_parser():
             sub.add_argument("-o", "--output", type=Path, help="output module; default: SOURCE.qiskit.py")
             sub.add_argument("--force", action="store_true", help="replace an existing non-generated output file")
         if command == "run":
+            sub.add_argument("--bindings", type=Path, help="JSON object binding circuit parameters")
             sub.add_argument("--shots", type=int, default=1024)
             sub.add_argument("--seed", type=int)
     return parser
@@ -193,7 +194,7 @@ def main(arguments: list[str] | None = None) -> int:
         compilation = compile_source(source, path=str(options.source), inputs=input_values(options), config=config)
         metadata = compilation.metadata
         if options.command == "run":
-            payload = compilation.run(shots=options.shots, seed=options.seed)
+            payload = compilation.run(shots=options.shots, seed=options.seed, bindings=input_values(options, "bindings"))
         elif options.command == "build":
             output = options.output or options.source.with_suffix(".qiskit.py")
             write_python(compilation, output, force=options.force)

@@ -93,9 +93,20 @@ class Compilation:
         from qutes.runtime import ResultLayout, checked_build
         return checked_build(self.program.to_qiskit, ResultLayout(self.program.result, self.metadata))
 
-    def run(self, *, shots=1024, seed=None):
-        from qutes.runtime import ResultLayout, execute
-        return execute(self.program.to_qiskit, ResultLayout(self.program.result, self.metadata), shots=shots, seed=seed)
+    def experiment(self):
+        from qutes.experiments import Experiment
+        from qutes.runtime import ResultLayout
+        return Experiment(self.program.to_qiskit, ResultLayout(self.program.result, self.metadata),
+                          self.program.parameter_steps)
+
+    def bind(self, values):
+        return self.experiment().bind(values)
+
+    def run_sweep(self, points, *, shots=1024, seed=None, noise_model=None):
+        return self.experiment().run_sweep(points, shots=shots, seed=seed, noise_model=noise_model)
+
+    def run(self, *, shots=1024, seed=None, bindings=None, noise_model=None):
+        return self.bind({} if bindings is None else bindings).run(shots=shots, seed=seed, noise_model=noise_model)
 
 
 def compile_source(source: str, *, path="<input>", inputs=None, config=None) -> Compilation:
@@ -111,7 +122,10 @@ def compile_source(source: str, *, path="<input>", inputs=None, config=None) -> 
     source_hash = hashlib.sha256(source.encode("utf-8")).hexdigest()
     identity = {"source_sha256": source_hash, "config": config.to_dict(), "inputs": constructed.inputs,
                 "compiler_version": __version__, "language_version": LANGUAGE_VERSION}
-    metadata = {**identity, "artifact_schema": ARTIFACT_VERSION, "source_path": path,
+    names = [symbol.name for symbol in constructed.typed.circuit_parameters]
+    if names:
+        identity.update(language_version="0.5", parameters=names)
+    metadata = {**identity, "artifact_schema": 6 if names else ARTIFACT_VERSION, "source_path": path,
                 "build_sha256": hashlib.sha256(json_text(identity).encode("utf-8")).hexdigest(),
                 "dependency_versions": dependency_versions(), "result_layout": ir.to_dict(program.result),
                 "resources": resources(program, syntax.span),
@@ -129,4 +143,6 @@ def compile_source(source: str, *, path="<input>", inputs=None, config=None) -> 
                 "cleanup_annotations": list(cleanup_annotations(program)),
                 "construction": {"evaluation_steps": constructed.evaluation_steps,
                                  "loop_iterations": constructed.loop_iterations}}
+    if names:
+        metadata["parameter_steps"] = ir.to_dict(program.parameter_steps)
     return Compilation(source, path, constructed.inputs, program, metadata)

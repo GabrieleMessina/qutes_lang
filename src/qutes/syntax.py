@@ -109,6 +109,12 @@ class Declaration(Stmt):
 
 
 @dataclass(frozen=True)
+class CircuitParameter(Stmt):
+    type: TypeRef
+    name: str
+
+
+@dataclass(frozen=True)
 class Input(Stmt):
     type: TypeRef
     name: str

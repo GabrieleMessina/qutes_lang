@@ -198,6 +198,8 @@ class DebugShot:
         typed = analyze(parse(source, filename), config)
         if inputs is not None and not isinstance(inputs, dict):
             raise DiagnosticError("Q2001", "script inputs must be a name-to-value mapping", typed.span)
+        if typed.circuit_parameters:
+            raise DiagnosticError("QDBG", "Source stepping requires concrete inputs. Run a bound experiment with qutes run --bindings.", typed.circuit_parameters[0].span)
         constructor = MarkedConstructor(typed)
         constructed = constructor.run({} if inputs is None else inputs)
         lowerer = MarkedLowerer(constructed, constructor.marker_bindings)

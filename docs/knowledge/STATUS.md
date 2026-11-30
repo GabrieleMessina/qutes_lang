@@ -1,5 +1,9 @@
 # Current status
 
+## Parameterized circuit experiments
+
+Qutes source can declare `param float` values for native parameterized Qiskit circuits. Both the Python API and CLI-generated modules expose symbolic gates and ordered ideal/noisy sweeps. See the [contract](../spec/circuit-parameters.md) and [observable example](../../examples/observable_sweep.py).
+
 ## Resources 2.0.2
 
 The independent Resources candidate adds compile-only analysis, source attribution, explicit basis metrics, and optional Clifford+T synthesis. The portable release and playground must share the verified compiler revision. See the [resource reference](../reference/resources.md).

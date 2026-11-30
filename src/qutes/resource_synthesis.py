@@ -21,6 +21,9 @@ def synthesize(rotations, epsilon):
         raise ValueError("synthesis epsilon must be finite and strictly between zero and one")
     report = {"method": "Ross–Selinger, pygridsynth 1.2.0", "seed": 0,
               "circuit_epsilon": epsilon, "basis": "Clifford+T", "status": "available"}
+    if None in rotations:
+        return {**report, "status": "unavailable", "reason": "T-count requires concrete rotation angles",
+                "t_count": None}
     exact = 0
     arbitrary = {}
     for angle, count in rotations.items():

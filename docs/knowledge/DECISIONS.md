@@ -345,3 +345,7 @@ Publish the manual in the Wiki tab from the same Markdown as the website. Treat 
 Scan JavaScript alongside Python and Actions on the production branch because the shared editor and VS Code extension now ship JavaScript. Retain the 2.0.0 release notes when retiring its downloads.
 
 Resources follows the published compiler line as 2.0.2. The website loads the shared compiler’s synthesis dependencies only on request.
+
+## Parameterized circuit experiments
+
+Declare symbolic scalar floats in Qutes and preserve their names as native Qiskit parameters in both build paths. Gate expressions and scalar float returns can depend on these values. Existing construction inputs determine circuit structure. Schema 6 records the symbolic schedule and result binding contract.
