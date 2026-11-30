@@ -1002,3 +1002,5 @@ Added compile-only circuit accounting from wire intervals, source regions and la
 The parser treats `param` contextually. Construction records shared arithmetic expressions as references to earlier steps. In-memory and CLI-generated circuits emit native Qiskit parameters. Each sweep validates every point, transpiles once and decodes each experiment in order. Integrated the shared Qiskit emitter and search-gate metadata from the 2.0.2 branch.
 
 Merged origin/qutes2.0 through 659a57b into the user-program tests branch. Exact checks now report an unbound circuit parameter as not evaluated and allow resource assertions in the same case to finish.
+
+Updated the Bell quickstart, playground reference and three tutorial passages to use the one-word Qiskit tab label.

@@ -878,3 +878,5 @@ The initial feature branch passed 1,057 tests on Windows with Python 3.13.5, ANT
 After integration with 2.0.2, `python tools/check.py -q tests/test_circuit_parameters.py` passed all 27 cases on Windows with Python 3.13.5. The pinned parser regeneration check and `python examples/observable_sweep.py` also passed. The additional cases verify generic resource counts for controlled symbolic rotations and the concrete-input diagnostics for the standalone exporter and source debugger.
 
 On Windows with Python 3.12.16, `python tools/check.py -q tests/test_program_suite.py tests/test_circuit_parameters.py tests/test_resource_report.py` passed all 66 tests after the merge. Qiskit emitted three deprecation warnings.
+
+For the Qiskit tab rename on Windows, `python -m json.tool resources/lessons/tutorial/course.json` validated the updated course data and `git diff --check` passed.

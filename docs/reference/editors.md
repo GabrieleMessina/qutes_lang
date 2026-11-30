@@ -8,7 +8,7 @@ Open [Bell pair](https://qutes-lang.web.app/play.html#bell). Edit `main.qut` and
 
 - **Results** groups identical return values across shots.
 - **Circuit** shows the compiled gates. Select a mapped gate to highlight its source.
-- **Qiskit Python** exports the last successful run.
+- **Qiskit** exports the last successful run.
 - **Debug** starts a single shot. Click beside a source line or press F9 to toggle a breakpoint. Continue to the breakpoint, step into a function, step over a statement or step out to its caller.
 
 The arrow marks the statement about to execute. In **Variables**, each qubit shows its physical wire and its probabilities of 0 and 1. Expand an integer, text value or array to inspect its distribution. Array elements appear under the array. **Joint state** shows basis strings, probabilities and amplitudes in the displayed wire order. Two qubits can each have a 50% chance of 1 while only 00 and 11 occur together.

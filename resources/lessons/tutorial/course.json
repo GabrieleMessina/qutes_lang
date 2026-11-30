@@ -42,7 +42,7 @@
       "hint": "Follow the 1 through the swap. Then read the names in the return line from left to right.",
       "solution": "The 1 starts on low and moves to high at the swap. The edited return line reads low first, so it gives [false, true], or 01. That is the same output you saw on your first run, even though high now holds the 1.",
       "oral": "You export the original program to Qiskit. How could you check which bit in the output comes from high?",
-      "reason": "Use a preparation you can recognize. Set high to true, low to false, and exchange to false. In the Qiskit Python tab, follow the measurement of high into its classical bit, then check where that bit appears in the decoded result. Starting with 00 or 11 would hide a reversal because both positions would look alike.",
+      "reason": "Use a preparation you can recognize. Set high to true, low to false, and exchange to false. In the Qiskit tab, follow the measurement of high into its classical bit, then check where that bit appears in the decoded result. Starting with 00 or 11 would hide a reversal because both positions would look alike.",
       "unit": 0
     },
     {
@@ -99,7 +99,7 @@
       "objective": "Take a two-qubit program from Qutes to Qiskit. Use a prediction about the two results to check that the export carries your edit.",
       "trace": [
         "The left qubit starts at 0. A Hadamard makes its measurement equally likely to be 0 or 1. The controlled flip connects the right qubit to it. The 00 branch stays put and the 10 branch becomes 11. Look at the two bits from a single shot. They always agree.",
-        "Run the program and open Circuit to find the two gates. Then open Qiskit Python. The downloaded file contains build_circuit(), which constructs the QuantumCircuit, and code that decodes the measured bits into the same order as the Qutes return line."
+        "Run the program and open Circuit to find the two gates. Then open the Qiskit tab. The downloaded file contains build_circuit(), which constructs the QuantumCircuit, and code that decodes the measured bits into the same order as the Qutes return line."
       ],
       "exercise": "Leave readInX off and turn flipRight on. Predict the pairs, run the edit, and download its Python. With Qiskit and Aer installed, run python experiment.qiskit.py --shots 128 --seed 17. Compare the decoded pairs.",
       "hint": "Start with 00 and 11. Flip only the second bit of each pair.",
@@ -350,7 +350,7 @@
         "The first Hadamards give 00, 01, 10 and 11 amplitude ½ each. By default the oracle marks 10. It changes that amplitude to −½. Measuring now would still give each string probability ¼ because the four magnitudes are equal.",
         "Diffusion reflects each amplitude around their mean, now ¼. For an unmarked answer, 2 × ¼ − ½ = 0. For the marked answer, 2 × ¼ − (−½) = 1. The gate sequence can add a common sign, which leaves these probabilities unchanged."
       ],
-      "exercise": "Set markHigh false and markLow true to search for 01. Predict the results with diffuse off and on. Export the amplified circuit from Qiskit Python. If a hardware run includes 00, what would you check first?",
+      "exercise": "Set markHigh false and markLow true to search for 01. Predict the results with diffuse off and on. Export the amplified circuit from the Qiskit tab. If a hardware run includes 00, what would you check first?",
       "hint": "Keep the mark fixed and change only diffusion. On hardware, a known input with a single 1 makes it easier to check which output bit is which.",
       "solution": "Without diffusion all four answers are equally likely. With it, the ideal circuit returns only 01. For hardware, check bit order with a known input, inspect the compiled two-qubit gates and depth, and compare the fraction of 01 over repeated shots with the ideal prediction.",
       "oral": "Does a smaller number of oracle calls guarantee a faster hardware run?",
