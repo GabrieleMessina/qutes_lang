@@ -1,5 +1,7 @@
 # Write and run Qutes
 
+For current syntax, built-ins and editor instructions, start with the [Qutes language reference](README.md). This guide retains earlier implementation and migration notes.
+
 Qutes lets you express quantum computations using typed values, functions,
 assignments, and familiar control flow. Its compiler builds Qiskit circuits and
 cleans temporary quantum storage automatically when it can establish a safe
@@ -307,6 +309,13 @@ Images fold long circuits into rows; excessive image dimensions receive Q4001
 Use console output to inspect a circuit that exceeds this image-size bound.
 
 ## Generated Python and future pipelines
+
+The playground's **Download Qiskit Python** exports the circuit for the inputs in the last run.
+Install `qiskit==2.3.0` and `qiskit-aer==0.17.2`, then run `python experiment.qiskit.py`.
+The file exposes `build_circuit()` for notebooks and accepts `--shots` and `--seed` for local simulation.
+To change a construction-time input, run the playground again and download the new circuit.
+
+The CLI export can recompile the embedded source with new input values.
 
 ```text
 qutes build examples/loops.qut --inputs examples/inputs.json -o artifacts/loops.py

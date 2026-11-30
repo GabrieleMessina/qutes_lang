@@ -875,15 +875,23 @@ KB037: renamed the website branch on GitHub using the branch rename API; verifie
 
 KB037 completion: immutable release 2.0.0 created from 0367b52 with three validated downloads. The website build pins the archive and all its public package labels and install instructions use 2.0.0. GitHub accepted the atomic push of website branch qutes2.0 and tag qutes-site-2.0.0 at b480812. Hosted website outcome unverified by request.
 
+KB038: implemented and locally committed the redesign in the website checkout. GPT-6.2 Sol at medium effort reviewed desktop/mobile and keyboard flows. Fixed misleading Hadamard feedback, duplicate counts, step focus and small-screen spacing. Browser tests initially raced hash navigation and tried editing collapsed inputs; synchronized transitions and opened the inputs panel. Review is by an agent. No push or deployment.
+
+KB039: local website commit 81bd84c adds a primer, worked derivations and traces, eight editable labs, and a teleportation repair and audit. The learner’s observations, drafts, progress and written report persist in the browser. During the requested Sol review, a faulty protocol could earn completion after a successful compile and a quiz answer. Replaced that gate with observed outcomes, compiler diagnostics, resource counts and angle-specific runs, including the injected fault and restored pass. The agent reproduced the repaired gates on desktop and phone and flagged the primer layout. Corrected that layout and replaced the obsolete four-step walkthrough test. The owner has reserved publication for a later instruction.
+
 KB040: added a checksum-pinned wheel build, native archive packaging, separate clean-runner acceptance and release backfill workflow on a dedicated branch. Existing remote release assets and tag were verified. Hosted acceptance and distribution pending.
 
 KB040 Windows candidate: the fresh runner reached image export after Bell, phase, wire reuse and code generation passed. Its pathname comparison used textual equality across Windows TEMP aliases. Check directory identity and image bytes separately.
 
 KB040 completion: release workflow 44809167547 completed successfully from d314f6e. Windows x64 passed first, then the two macOS 15 and two Ubuntu 22.04 targets built and passed fresh-runner checks. The publisher verified all assets after download and added release instructions. Anonymous HTTPS requests confirmed working links. No website operation was performed.
 
+KB041: website commit 4dcc8c1 replaces the Python-first Build page with five platform downloads, extraction steps, shell commands, observed Bell output and a one-line edit. Optional Python, teaching and playground handoff paths remain accessible. Running the CLI exposed its example configuration warning, now explained below the commands. Local preview only.
+
 KB042: the compiler already defaults to ABC; the example settings overrode it with AB?. Corrected the shared configuration, scoped the opt-in to two tour entries, and prepared revisioned archives built from the original published compiler wheel.
 
 KB042 completion: GitHub run 44813512817 attached seven r2 archives and their checksum file under new names, verified their public bytes and updated the release description. All pre-existing asset IDs and hashes were preserved.
+
+KB043: the local website commit 8daa5d9 moves the primer into measurement and phase labs, removes output and edit sections from Build, updates the links and pins the published r2 teaching bundle. The local compilation of that ZIP had different archive bytes than the hosted version; all extracted files were identical. The preview uses the published checksum.
 
 KB044: migrated native packaging to the exact compiler Git commit. Removed the obsolete distribution builders and updated the notebook and source documentation. The separately maintained local website now builds a browser runtime directly from checksum-pinned language source and parser code. The live site still links to retired files. The owner chose to keep it local.
 
@@ -895,6 +903,96 @@ KB045: pushed website qutes2.0 from b480812 to 0d0d46d. Dispatched hosting workf
 
 KB045 completion: GitHub verified the reviewed site and deployed the same artifact through Firebase preview to live. Compared the production Build HTML with the website checkout. All five public r2 archive URLs returned 200 and the five checksum entries matched the release API. The old teaching ZIP and former compiler wheel path on the website both returned 404.
 
-KB046. Implemented `param float` on `feature/parameterized-circuit-sweeps` from `qutes2.0`. The parser treats `param` contextually. Construction records shared arithmetic expressions as references to earlier steps. The in-memory and generated circuits emit the gate-dependent subset with native Qiskit parameters. Each sweep validates every point, transpiles once and decodes each experiment in order. The source and generated CLI can accept JSON bindings. See D104 and V045.
+KB046: extracted the existing circuit emitter for reuse and added a separate generator for a standalone circuit, specialized return decoder and Aer runner. CLI output retains its original format and behavior. Set up an isolated Python environment by installing only qiskit==2.3.0 and qiskit-aer==0.17.2 as direct dependencies.
 
-The initial parser regeneration could not write its Windows temporary directory. Regeneration and the reproducibility check succeeded with workspace-local TEMP and TMP. The 1,032 pre-existing tests passed before adding the feature cases.
+KB046 regression: a valid return expression unrolled over 205 or more negations exceeded Python’s parsing limit when emitted as nested parentheses. Emit intermediate values in evaluation order for compound return expressions.
+
+KB046 local delivery: the website pins compiler 5ee169d and displays and downloads the identical standalone script. Verified the source pin against the complete Git archive contents, independent of ZIP compression. The published and local Git archives of previously public commit 7070205 matched under that digest. An initial tamper-test fixture reused mutable ZipInfo entries; copying those entries verified a one-file change changes the digest. Website c55aa4c and compiler changes are local. No push, release or hosting action.
+
+KB047: published the standalone generator and guide to the compiler branch at 62371da. Fetched the public GitHub archive for compiler revision 5ee169d and matched its commit and content checksum to the website lock. Then pushed website commit c55aa4c to qutes2.0 and dispatched production hosting run 44824624905.
+
+KB047 deployment: production run 44824624905 passed its browser checks, preview manifest check and Firebase production promotion. The parallel branch preview run 44824605772 initially saw an unexpected manifest immediately after deployment. Once the preview and production returned the pinned compiler revision, the failed preview job passed on its second attempt. Downloads from the production UI passed the clean-interpreter test.
+
+KB048: live HTML, worker, engine, compiler ZIP and WebAssembly all returned max-age=3600. Warmed persistent Chromium profiles on production and preview before deployment. In the Windows Firebase emulator, the initial catch-all glob did not match clean URLs. A catch-all regex passed the real two-revision navigation test. Published website d69bb7f and dispatched workflow 44827178923.
+
+KB048 correction: on the first Firebase preview, public, no-cache returned HTTP 200 for repeated conditional GETs with an unchanged ETag, including the large WebAssembly file. The preview guard caught this before production. Cancelled the superseded live run. The local Firebase CLI could run its emulator, but its remote credentials returned 401, so all preview and live publication uses the repository’s existing hosting workflow. Switched to max-age=0, must-revalidate for browsers and s-maxage=60 for shared caches. The two-revision browser test passed again at f027525.
+
+KB048 production: website qutes2.0 at f027525 passed preview run 44828151606 and live run 44828171128. Both public hosts returned the new browser policy and a bodyless 304 for unchanged WebAssembly. Both returning profiles ran Bell and downloaded its standalone export. A normal first visit still used previously fresh content. A hard refresh updated the page and editor, but old worker-loaded files remained fresh under the previous one-hour rule. Clearing only the disposable profile's HTTP cache immediately updated all four assets and preserved its saved storage marker.
+
+KB049: inspected the 2026–27 UniCT syllabus and last year’s archive. Authored 17 chapters, six guided paths and three optional extensions around 16 original programs. The first BB84 draft attempted conditional measurement (Q2004); the tested version conditionally couples a Z probe and measures it unconditionally. Local browser-engine acceptance passed all 72 teaching variants.
+
+KB049 local delivery: both study formats render from the verified language archive. Walked all 20 topic routes, checked all disclosures, returned from course experiments, restored drafts and progress, and inspected desktop and phone layouts. The full playground now preserves workbook edits in both directions. Chromium exercised 72 variants, and the isolated Aer interpreter ran actual downloads for all 16 experiments including an edited Grover program. Firefox and WebKit each verified both Grover routes. Clarified readout and Fourier notation after proofing. Local previews only.
+
+KB050: removed the companion from the local build, updated Tutorial navigation and verified the workbook at website c98452f.
+
+KB051: renamed the local workbook to tutorial.html, removed university attribution, syllabus links and topic picker, and preserved the earlier exercises at practice-labs.html.
+
+Renamed the shared teaching directory and updated the resource index and CLI example.
+
+KB054. Protected both qutes2.0 branches with required checks and administrator enforcement. Prepared component pins and a release verification gate bound to the compiler revision and all five build inventories.
+
+KB055 (2026-11-21). Released compiler 1c560fd as 2.0.1 after language PR 100 and the native verification matrix. Website PR 4 retired the default-branch publisher. Website PR 5 fixed both stale navigation expectations, pinned the exact compiler and asset names, and promoted the same tested artifact through an isolated preview project and production. Google required a fresh Firebase sign-in. The initial IAM write encountered account propagation and succeeded on retry. Disabled the old Google key and removed its repository secret after independent production verification. Re-read IAM to confirm the disable had propagated. All user-facing release steps completed.
+
+KB056. Reused the released CLI semantic analysis and browser compiler. Generated syntax vocabularies, built the five target-specific candidates, and added phase-sensitive circuit report and scope tests. Clean VS Code installation exposed a Windows native import failure at a deeply nested runtime path. Shortened the extraction path and retained verification of the full SHA-256. The packaging-tool minimatch advisory was resolved using the patched development dependency.
+
+KB057. Clean-profile Windows VS Code now runs Bell offline after shortening the installation path. Fixed the missing playground circuit-starter link, immediate Enter acceptance of a visible completion, and selection of repeated loop gates. Added direct controlled-NOT construction using ordinary Qutes if syntax, and named the limitations of the first optimization report.
+
+KB058. Exercised both desktop editors using the actual installed extension and a clean profile. On Linux with an intentionally empty editor PATH, GNU tar needs its system gzip for bootstrap. Scoped the system search path to extraction. The Debian desktop test passed after the correction. Verified the two actual tokenizers against all 50 tour examples. Website f9bd96c preserves public browser paths and adds the circuit builder and report. The full browser suite passed after fixing the missing sketch link, point-style JSON diagnostics and the loop selection event. Local branches and artifacts only.
+
+KB059. Website 2569cad adds an explicit source mark while keyboard focus stays on a circuit gate. The browser assertion checks the visible marked text as well as the document selection. Fast-forwarded the local review branch in the regular website repository to the tested preview checkout.
+
+KB060. The owner authorized native GitHub verification on a temporary language-only branch. Pushed a2af516 to codex/verify-editor-native. All five desktop extension installations passed run 44951396964 and the parallel compiler matrix passed run 44951396920. Website branch 2569cad and Marketplace publication remain for local review.
+
+KB061. Installed the verified Windows x64 VSIX in the owner's regular VS Code and opened the canonical Bell example. Reproduced the browser's pale diagnostic on a pale background in dark mode. Website review commit e148d06 gives popups the active theme's text and surface colors and makes the diagnostic code easier to read. Both local website review branches include the fix.
+
+KB062. The editor toolbar ran Qutes, but the Run and Debug sidebar offered to search the Marketplace. Registered a Qutes run session that calls the same simulator and supports Stop. The Windows extension update needed a window reload before the existing Bell window picked it up. After reloading, clicking the sidebar button produced both matching Bell outcomes in the Debug Console.
+
+KB063. Added line breakpoints, Step In/Over/Out, Continue, call frames and joint-state inspection. The worker bundles the compiler, parser and the same pinned Pyodide version used by the browser editor. Initial offline npm installation missed its local cache; installed the pinned dependency normally. Corrected the first tour probe to read UTF-8 and use each example's inputs and configuration. Synthesized search internals step with their enclosing expression. Installed the Windows package and left the regular VS Code window paused at Bell line 7 with the initial state visible.
+
+KB064. Captured source bindings at debugger stops and mapped them to physical wires and already available classical values. Bell now labels the rightmost digit Alice and the leftmost digit Bob. Verified a helper with renamed parameters, reused wires, and scope exit. Installed 2.0.4 in the regular Windows VS Code profile and paused at line 3 with both variable groups expanded. The local editor shows two equally likely states after the Hadamard.
+
+KB065. Reused the simulator's computational-basis measurement weights to show P(0) and P(1) beside each allocated single qubit. Calculation uses the full joint state, shares results across aliases and leaves the shot untouched. In the regular VS Code window the step icons were on the floating toolbar, with Step Out dimmed at script level. Clicked Step Into and Step Over in the updated session and left both probability views expanded at Bell line 3.
+
+KB066. Shared the compiler's typed snapshot layout with the debugger to decode measurement probabilities at source stops. Added expandable, paged outcomes for numeric and text registers and arrays, retaining source-frame aliases and physical wire order. The owner's Bell experiment now observes the integer increment and array in the current working copy. For installed tests, staged the committed Bell fixture separately to preserve the owner's ongoing edits. A separate review window for the weighted preparation example opened in Restricted Mode. Trusted isolated VS Code hosts exercised the debugger.
+
+KB067. Froze language commit ea40fdfeceb1d039eaca886eac05324a7dbfb0a8 for extension 2.0.6 RC1 on codex/verify-editor-2.0.6-rc1. Run 45009272870 installed the correct VSIX on all five native targets and each log recorded two successful VS Code test hosts. Compiler run 45009272871 also passed on the same commit. The verification branch was the only remote update made for this batch. Website work and public distribution await the owner.
+
+KB068. Updated the local website source pin from efd784f to the frozen ea40fdf and saved the tested build configuration as website commit 8265174. Compared the GitHub source archive with a local Git archive and checked all 49 Python compiler modules in the served bundle. Verified the Bell diagnostic and recovery, constructing Bell with the graphical editor, and previewing the cancellation of adjacent Hadamards. The full local suite and independent Qiskit exports passed (V067). The regular website checkout now has the same local review branch revision and remains on dev. The local preview is available for owner review.
+
+KB069. Published the reviewed website after the owner authorized production. PR #14 passed the required full suite and merged as 8b2f29d. GitHub auto-merge was disabled, so the normal protected merge ran after verification. The merged file tree matched the reviewed 8265174 exactly. The production workflow deployed to qutes-lang.web.app and verified the changed compiler, cache behavior, Grover tutorial and download links. A separate Chromium session against the live site checked editor feedback, constructing Bell, previewing a cancelling pair of Hadamards, and running exported Python independently. Marketplace publication stays pending.
+
+KB070. Checked the SHA-256 of each 2.0.6 VSIX against V066. The existing publisher initially offered universal version 1.2.1. The owner signed in to Chrome, and the five exact candidate files were submitted through Update on the existing `GabrieleMessina.qutes` listing. The dashboard identified Windows x64, macOS Apple Silicon and Intel, and Linux x64 and ARM64 alongside the older universal package. The historical workflow on `main` builds from source, so it was unsuitable for promoting already-tested artifacts. Opened language README PR #107 with installation steps and a Bell run and debugging exercise. All its required checks passed.
+
+The public gallery then returned all five platform variants for 2.0.6. Downloaded each VSIX independently and matched its entire SHA-256 to V066. Merged README PR #107 as `1cd9da6` and verified the default branch README blob. Desktop VS Code's cached latest feed initially returned only the two macOS packages for 2.0.6, and an ordinary fresh Windows install selected the previous universal version. The gallery API already served the correct Windows package during this interval.
+
+The gallery's validated-only response included both macOS targets and both Linux targets. Windows x64 had flag `none` with no failure message. Its package could be downloaded by version. An isolated Windows CLI install initially selected 1.2.1, and the version-specific install could not yet find 2.0.6. Stopped local polling when requested. Microsoft's own checks continue independently.
+
+KB071. Configured a dedicated `vscode-marketplace` GitHub environment restricted to branch `qutes2.0` with zero deployment reviewers. The owner completed the one-time Marketplace Trusted Publishing setup for `ci.yml`. Added a release job behind the existing compiler matrix and reusable five-platform installation tests. A retry preflights already submitted targets by full-file checksum and uploads only missing files. The first integration of the existing 2.0.6 sources exercises authentication without publishing.
+
+A read-only replay of the retry path caught a mismatch from a generic Marketplace download URL. Switched to each version entry's own VSIX asset URL. Replayed against all five public 2.0.6 files with the upload command disabled. The helper recognized all five exact duplicates and rejected a damaged test receipt.
+
+[PR #108](https://github.com/GabrieleMessina/qutes_lang/pull/108) merged as `9f81836`. The protected-branch workflow passed all four compiler checks and five native tests. The publisher job then verified all five VSIX files and exchanged the GitHub identity for a Microsoft credential without a reviewer. The setup run skipped the upload step for 2.0.6 (V070).
+
+KB072. Cleaned up the PR #108 branch at the owner's request. Its GitHub ref was already absent. Removed its merged local branch and stale tracking entry. Reviewed other branches, artifacts and workflows in both repositories without deleting them. The earlier Marketplace publisher still exists on the language repository's main, development, C# migration and two's-complement improvement branches. The website has one release workflow. See V071.
+
+KB073. Removed the candidate workflow's branch push trigger and verified the release and manual entry points. Checked the tips of `codex/publish-readme-201`, `codex/verify-editor-native` and `codex/verify-editor-2.0.6-rc1` against `qutes2.0`, then deleted them with exact-tip leases. The 2024 publisher had 15 deployment records. Marking its last active deployment inactive preserved history but left its name visible on the repository home page.
+
+The owner chose the historical `vscode-extension` name. Restored the one provisional status reassignment and archived the 15 original deployment records and their statuses locally. Changed the environment's single branch rule from `main` to `qutes2.0` and selected it in CI. The single `vscode-marketplace` setup deployment authenticated without uploading a release.
+
+Created the public reference index and first measurement page. Audited measurement semantics against the guide, specification, snapshot example and CLI runs. Linked the new index from the root README.
+
+Added typed measurement signatures to the public reference. Checked the value parameter against the editor vocabulary and return type and shape against the semantic checker.
+
+Simplified the measurement reference to one return-type-first signature. QuantumType and ClassicalType denote corresponding types. Removed the repetitive scalar signatures and return table.
+
+Expanded the single-source documentation across first use, types, control flow, collections, built-ins, measurement, cleanup, inputs, debugger, CLI, exports and diagnostics. The old guide and walkthrough now direct readers to the public reference. Reviewed the compiler vocabulary, grammar, configuration and release CLI.
+
+Implemented a production-branch Wiki publication workflow and generated the initial Wiki revision 44d06e2. It replaces the old features pages and footer with the canonical manual. Repeated generation produced no diff.
+
+Removed the five superseded 2.0.0 archives and their checksum list, and six Latest Build binaries. Compared the 2.0.0 notes before and after removal. Expanded the existing CodeQL language matrix for the shipped editor sources.
+
+Added compile-only circuit accounting from wire intervals, source regions and labeled search lowering. CLI and browser use one basis decomposition and synthesis path.
+
+## Parameterized circuit experiments
+
+The parser treats `param` contextually. Construction records shared arithmetic expressions as references to earlier steps. In-memory and CLI-generated circuits emit native Qiskit parameters. Each sweep validates every point, transpiles once and decodes each experiment in order. Integrated the shared Qiskit emitter and search-gate metadata from the 2.0.2 branch.

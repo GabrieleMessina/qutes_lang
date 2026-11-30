@@ -288,7 +288,13 @@ D095 (user): preserve the original rewrite commits via a merge on qutes2.0 and r
 
 D096 (user): publish compiler package 2.0.0 and align website/download labels; rename the website branch to qutes2.0. Dispatch website workflows without waiting. Use a distinct immutable 2.0.0 release tag for the new package. Keep language-contract version 0.4 and artifact schema 5 compatible.
 
+D097 (user): keep inspection inside Playground, teach programmers via an editable walkthrough, retain generated Python export and keep this website revision local for review.
+
+D098 (user): expand Tutorial into a course, obtain a Sol agent review of the interface and functionality, and keep the revision local pending an explicit publication instruction. Implementation choices: teach toward a two-part teleportation project, validate lab observations against browser execution, and save drafts, progress and the self-reviewed final report in the learner’s browser.
+
 D099 (user): ship portable one-folder distributions of the full 2.0.0 CLI with CPU Aer and image export. Attach them to the existing language release. Website publication is separate.
+
+D100 (user): make the website Build page the entry point for platform downloads and the first local program. Keep this website revision local until the owner reviews it. The portable archives are the main path and the Python starter remains available in a disclosure.
 
 D101 (user): publish the corrected first-run defaults under new asset names on release 2.0.0. Keep the website local for review. Use ABC for ordinary examples and explicitly opt in to AB? for examples 22 and 30, which store the marker.
 
@@ -296,4 +302,50 @@ D102 (user, active): the only uploaded 2.0.0 release assets should be the five r
 
 D103 (user, active): publish the reviewed website from qutes2.0 to production. Offer the five r2 native archives and retire the old site-hosted teaching ZIP. Delete obsolete implementation branches in both repositories after checking ancestry and open pull requests.
 
-D104 (user, active). Declare symbolic scalar floats in Qutes and preserve their names as native Qiskit parameters in both build paths. Gate expressions and scalar float returns can depend on these values. Existing construction inputs determine circuit structure. Schema 6 adds the symbolic schedule and result binding contract to generated modules.
+D104 (user, active): the website exports the circuit for the current input binding as one editable Qiskit Python file. It must run with Qiskit and Aer alone. Preserve the CLI export and its input respecialization. Keep both repositories and the preview local until publication is authorized.
+
+D105 (user, active): publish the compiler to qutes2.0 before the website, deploy the website from its qutes2.0 branch, and execute the live playground download in an environment containing only Qiskit, Aer and their dependencies.
+
+D106 (user): deploy the returning-browser cache fix after verification. Stable website URLs require HTTP revalidation. The browser can reuse unchanged bytes with entity tags, and the fix preserves tutorial progress.
+
+D107 (user): prepare an English course companion and an English full workbook as different local website pages for university review. Use original materials with selected extensions. Share experiments in the language resources and compare formats before publication.
+
+D108 (user): keep the full workbook, retire the companion, and review locally before publication.
+
+D109 (user): use the workbook as the tutorial for everyone, with chapter contents and no university-specific framing or topic picker.
+
+Use tutorial for the shared resource folder and workbook for the website renderer and tests, avoiding the existing tutorial.test.cjs name.
+
+D110 (user). Publish five patched 2.0.1 archives on a new release and retain the earlier release URLs. Use protected pull requests for both release branches.
+
+D111 (user). Share compiler-backed diagnostics and completion rules between the browser and desktop editors. Keep one Marketplace identity with five offline packages. Review locally before any publication. D112 (implementation). Embed the checksum-pinned native release archive in each VSIX and unpack it on demand. Limit graphical edits to uniquely mapped top-level qubit calls; show source and provenance for other operations. Preview adjacent Hadamard cancellations without modifying the running program.
+
+D113 (implementation). VS Code Run and Debug launches the same complete circuit simulation as the toolbar. It supports cancellation and Debug Console output. Source-level stepping and breakpoints require separate simulator support. Version the extension update as 2.0.2 so existing installations can upgrade while reusing the verified 2.0.1 compiler.
+
+D114 (implementation, extending D113). A stepping session follows one actual simulated shot through the physical circuit. The debugger records statement boundaries during construction and lowering and keeps the live state in an offline worker. Inspection reads amplitudes without measuring. Use an initial line breakpoint or stopOnEntry to select this mode. The ordinary multi-shot path uses the bundled Aer executable.
+
+D115 (implementation). At a source stop, show each selected frame's visible names and map quantum bindings through the compiler's wire allocation at that point. Label joint-state digits in their existing physical order so inspecting aliases or switching frames preserves probabilities and amplitudes.
+
+D116 (implementation). For each allocated single-qubit binding, display both computational-basis probabilities alongside its wire. Use the simulator's measurement weights across the complete current state, and share a wire's result across aliases and frames at a stop. Only program measurement may sample or collapse the shot. Keep the joint-state display so students can inspect correlations separately.
+
+D117 (implementation, extends D116). Decode register and small-array marginals with the same snapshot layout as source measurement. Calculate each distribution over the complete state at the stop so entangled elements retain their correlations. Preview the two leading outcomes and expose all nonzero outcomes through the Variables disclosure arrow. Apply the existing 16-element inspection limit to joint array previews.
+
+D118 (user, active). Freeze extension 2.0.6 RC1 at language commit `ea40fdfeceb1d039eaca886eac05324a7dbfb0a8`. Use the language-only verification branch `codex/verify-editor-2.0.6-rc1` for the native five-package check. Verify all five before work on the website. Publication requires a separate instruction.
+
+D119 (user, active). Publish the five native VS Code packages tested from `ea40fdf` as version `2.0.6` of the existing `GabrieleMessina.qutes` Marketplace extension. Use those exact candidate files and document installation and the Bell debugger in the language repository README. The portable CLI keeps its own release version.
+
+D120 (user, active). Publish an extension release automatically when all compiler checks and all five native VSIX installation tests pass. A stable version bump merged into protected `qutes2.0` triggers the release. Use the same run's packages and a Marketplace Trusted Publishing connection with no deployment reviewer. Initial setup and manually dispatched connection checks do not publish.
+
+D121 (user, active). Use the original `vscode-extension` deployment environment for future Marketplace releases and retain its historical deployments. Restrict it to `qutes2.0`. Candidate verification is available on demand and runs automatically through the release workflow.
+
+Use GitHub-readable Markdown in qutes_lang as the canonical public reference. The local website renderer follows reference links from docs/README.md in its pinned language archive. Historical specifications are not part of the public page list.
+
+Publish the manual in the Wiki tab from the same Markdown as the website. Treat the Wiki checkout as generated output, replacing old pages and removing pages dropped from the manual. No bookmark redirects.
+
+Scan JavaScript alongside Python and Actions on the production branch because the shared editor and VS Code extension now ship JavaScript. Retain the 2.0.0 release notes when retiring its downloads.
+
+Resources follows the published compiler line as 2.0.2. The website loads the shared compiler’s synthesis dependencies only on request.
+
+## Parameterized circuit experiments
+
+Declare symbolic scalar floats in Qutes and preserve their names as native Qiskit parameters in both build paths. Gate expressions and scalar float returns can depend on these values. Existing construction inputs determine circuit structure. Schema 6 records the symbolic schedule and result binding contract.

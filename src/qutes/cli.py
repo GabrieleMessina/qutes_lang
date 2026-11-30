@@ -83,6 +83,10 @@ def argument_parser():
             sub.add_argument("--unfold-only", metavar="NAMES", help="comma-separated operation/function selectors; requires --unfold")
             sub.add_argument("--wire-view", choices=("physical", "logical"),
                              help="diagram wires: physical (default) or logical source storage")
+        if command == "explain":
+            sub.add_argument("--resources", action="store_true", help="show source-attributed circuit costs")
+            sub.add_argument("--t-count", action="store_true", help="synthesize rotations and count T and T-dagger gates")
+            sub.add_argument("--synthesis-epsilon", type=float, help="circuit-wide operator norm tolerance (default 1e-6)")
         if command == "build":
             sub.add_argument("-o", "--output", type=Path, help="output module; default: SOURCE.qiskit.py")
             sub.add_argument("--force", action="store_true", help="replace an existing non-generated output file")
@@ -142,6 +146,9 @@ def explain(metadata):
 def main(arguments: list[str] | None = None) -> int:
     parser = argument_parser()
     options = parser.parse_args(arguments)
+    if getattr(options, "synthesis_epsilon", None) is not None:
+        if not options.t_count or not 0 < options.synthesis_epsilon < 1:
+            parser.error("--synthesis-epsilon requires --t-count and a value strictly between zero and one")
     if getattr(options, "circuit_format", None) and options.save_circuit is None:
         parser.error("--circuit-format requires --save-circuit FOLDER")
     if getattr(options, "wire_view", None) and not (options.print_circuit or options.save_circuit is not None):
@@ -194,6 +201,11 @@ def main(arguments: list[str] | None = None) -> int:
             payload = {"stage": "build", "output": str(output), "metadata": metadata}
         elif options.command == "explain":
             payload = dict(metadata)
+            if options.resources or options.t_count:
+                from qutes.resource_report import resource_report
+                from qutes.resource_synthesis import DEFAULT_EPSILON
+                payload["resource_report"] = resource_report(compilation, t_count=options.t_count,
+                    epsilon=options.synthesis_epsilon if options.synthesis_epsilon is not None else DEFAULT_EPSILON)
         else:
             payload = {"stage": "checked", "cleanup_verified": True, "metadata": metadata}
         if options.print_circuit or options.save_circuit is not None:
@@ -214,7 +226,11 @@ def main(arguments: list[str] | None = None) -> int:
             elif options.command == "build":
                 print(f"Built {output}; {metadata['resources']['allocated_qubits']} reserved qubits.")
             elif options.command == "explain":
-                explain(metadata)
+                if "resource_report" in payload:
+                    from qutes.resource_report import format_report
+                    print(format_report(payload["resource_report"]))
+                else:
+                    explain(metadata)
             else:
                 print("Check OK: types, staging, construction bounds, and automatic cleanup verified.")
             image = payload.get("circuit_diagram", {}).get("image")

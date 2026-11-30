@@ -134,12 +134,58 @@ T033 DONE: migrate both website release URLs, verify the pinned bytes, deploy to
 
 T034 DONE: published compiler 2.0.0 and matching downloads, renamed website branch to qutes2.0, verified locally and dispatched website deployment without waiting for hosted completion.
 
+T035 DONE through local delivery: interactive tutorial, three output tabs, updated navigation/footer and redirects. Publication awaits separate user approval.
+
+T036 DONE locally: replaced the four-step tutorial with four modules and eight runnable labs, including a teleportation repair and receiver audit. Publication requires a new owner instruction. See KB039 and V038 for review and verification.
+
 T037 DONE: five native portable archives, checksum manifest and platform chooser are public on the existing 2.0.0 release. See KB040 and V039.
 
+T038 DONE locally: the Build page links five portable archives and guides readers through running and editing the bundled Bell program. Publication awaits owner review.
+
 T039 DONE: published the five portable archives, starter, teaching bundle, checksum manifest and revised description on release 2.0.0. See KB042 and V041.
+
+T040 DONE locally: simplify Tutorial and Build, and pin the preview to the r2 release. Publishing the website remains the owner's decision.
 
 T041 DONE: release 2.0.0 has exactly the five r2 platform archives and their checksum file. Source instructions, native packaging, and the local website are updated. Next action is owner review before any website deployment. See KB044 and V043.
 
 T042 DONE: production serves the reviewed website. All five platform links and checksums passed, the retired teaching ZIP returns 404, and merged Codex working branches were cleaned up in both repositories. See KB045 and V044.
 
-T043 DONE on the feature branch. Source parameters, native symbolic Qiskit export, per-point result binding, ordered ideal/noisy sweeps and the observable example passed V045. Next action is branch review.
+T043 DONE locally: the standalone playground download passed the isolated Qiskit/Aer acceptance test. CLI exports match the previous generator. Review the local playground before authorizing publication.
+
+T044 DONE: both qutes2.0 branches published in order, production promotion verified, and eight actual live browser exports executed in the isolated Qiskit/Aer environment. See KB047 and V046.
+
+T045 DONE: verified the new cache policy on preview and production, reused the unchanged runtime, and downloaded the standalone Bell program in a returning browser. The hosting workflow now runs these HTTP checks on subsequent releases.
+
+T046 DONE locally: both English Catania study pages are available for owner review. The 17 chapters, three extensions, six guided paths, 72 worker variants, 16 independently executed downloads and existing website tests passed. Await the user's choice before any publication.
+
+T047 DONE locally: workbook selected and linked from Tutorial. Preview awaits publication approval.
+
+T048 DONE locally: review the general tutorial at /tutorial.html.
+
+T052 DONE locally: tutorial resources and workbook files renamed, source pin rebuilt, experiment and navigation checks passed.
+
+T054 DONE. Published 2.0.1, verified all five public archive digests and build receipts, and ran the public tutorial and download checks on preview and production. Both release branches enforce pull requests and required checks. The earlier website publisher and shared credential are retired.
+
+T-editor (DONE). Build and compare the CodeMirror editors and offline VS Code packages, verify all five on native extension hosts, and review the local circuit inspector and conservative two-Hadamard report before publication.
+
+T-editor checkpoint. Website developer tools are live at website merge `8b2f29d`. Submitted all five 2.0.6 packages under `GabrieleMessina.qutes`, verified each public file's SHA-256, and merged README PR #107. Windows Marketplace validation was pending when the owner asked to stop waiting. On a future verification request, check for the `validated` flag on `win32-x64` and try an ordinary install in an isolated VS Code profile. The other four targets passed Marketplace validation.
+
+T-editor automation (DONE). Protected-branch run 45022170891 verified the publisher connection after all five native tests and four compiler checks passed. For the next extension release, bump the version and lockfile together and merge into `qutes2.0`. The first live upload through this job will occur on that release.
+
+T-editor cleanup (DONE). Removed the PR #108 branch locally and verified its absence on GitHub. The owner has the inventory for any further cleanup. The legacy Marketplace publisher is the first workflow to consider retiring.
+
+T-editor release housekeeping. Removed the three merged language branches and the candidate branch push trigger. Use the manual workflow for a native candidate check between releases. Verify a protected-branch sign-in under `vscode-extension`, then retire the `vscode-marketplace` setup entry.
+
+Review the reference index and measurement page before expanding the manual to additional types, built-ins and CLI topics.
+
+Review the full local reference before publishing the language revision and website pin. Start at /docs/ and check gates, CLI options and navigation on a phone.
+
+For future manual revisions, review the Wiki publication run after merge; use its manual dispatch on qutes2.0 for an explicit resync.
+
+For editor changes, inspect the JavaScript/TypeScript, Python and Actions results in CodeQL. For current native downloads use the six assets on tag 2.0.1.
+
+Resources release: verify browser/native report equality and five packaged executables before promoting the final website pin.
+
+## Parameterized circuit experiments
+
+Implemented source parameters, native symbolic Qiskit export, ordered ideal/noisy sweeps, JSON bindings and the observable example.

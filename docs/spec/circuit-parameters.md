@@ -36,3 +36,8 @@ details and build metadata. Duplicate points are independent experiments in inpu
 order. An empty sweep returns an empty list. Programs without measurements can
 return bound values without loading Qiskit. The optional noise model is a Qiskit
 Aer NoiseModel and uses the same per-point shot count as the ideal simulator.
+
+The resource report counts the gate structure of unbound circuits. Clifford+T
+synthesis requires concrete angles. For a parameterized program, use the Python
+API or `qutes build` to obtain the circuit. Playground standalone export and
+source-level stepping currently require concrete programs.

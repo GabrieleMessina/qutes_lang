@@ -86,6 +86,26 @@ def test_invalid_point_precedes_any_execution(monkeypatch, bad):
     assert template.run_sweep([]) == []
 
 
+def test_unbound_resource_report_counts_controlled_rotation_footprint():
+    from qutes.resource_report import resource_report
+    source = "param float t; qubit c=false; qubit q=false; if(c){phase(q,t);} return measure(q);"
+    report = resource_report(compile_source(source), t_count=True)
+    concrete = resource_report(compile_source(source.replace("param float", "input float"), inputs={"t": 0.7}))
+    assert report["basis_gates"] == concrete["basis_gates"]
+    assert report["totals"] == concrete["totals"]
+    assert report["synthesis"]["status"] == "unavailable"
+    assert "concrete rotation angles" in report["synthesis"]["reason"]
+
+
+def test_concrete_only_tools_report_unbound_parameters():
+    from qutes.source_debug import DebugShot
+    from qutes.standalone import standalone_source
+    with pytest.raises(DiagnosticError, match="concrete inputs"):
+        DebugShot(INTERFERENCE, "interference.qut")
+    with pytest.raises(ValueError, match="qutes build"):
+        standalone_source(compile_source(INTERFERENCE))
+
+
 def test_parameter_expression_failures_keep_span():
     template = compile_source("param float t;\nreturn 3.0 / t;", path="ratio.qut")
     with pytest.raises(DiagnosticError, match="sweep point 1") as caught:

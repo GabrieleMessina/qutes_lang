@@ -6,7 +6,7 @@ These operations never measure, reset, or discard quantum information.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 import math
 
 from qutes.parameters import ParameterRef
@@ -26,6 +26,11 @@ class Gate:
     classical_controls: tuple[tuple[int, bool], ...] = ()
     conditions: tuple[tuple[Predicate, bool], ...] = ()
     angle: float | ParameterRef = 0.0
+    # Presentation metadata survives physical remapping and replay.
+    search_phase: str = field(default="", compare=False, repr=False)
+    search_id: int = field(default=-1, compare=False, repr=False)
+    oracle_call: int = field(default=-1, compare=False, repr=False)
+    search_uncompute: bool = field(default=False, compare=False, repr=False)
 
     def __post_init__(self):
         if self.kind not in {"x", "h", "copy", "add", "add_constant", "rotate", "ry", "phase", "swap"}:
