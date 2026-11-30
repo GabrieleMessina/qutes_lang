@@ -35,7 +35,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: portable-${{ inputs.target }}
-          path: dist/qutes-2.0.1-${{ inputs.target }}.*
+          path: dist/qutes-2.0.2-${{ inputs.target }}.*
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
@@ -58,4 +58,4 @@ jobs:
           path: archive
       - name: Run extracted executable in a clean project directory
         shell: bash
-        run: python -I tools/portable/verify.py archive/qutes-2.0.1-${{ inputs.target }}.* --commit "$GITHUB_SHA"
+        run: python -I tools/portable/verify.py archive/qutes-2.0.2-${{ inputs.target }}.* --commit "$GITHUB_SHA"

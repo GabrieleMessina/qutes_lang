@@ -864,3 +864,5 @@ Ran all 13 fenced Qutes examples from docs/reference with compile_source(...).ru
 Ran tools/publish_wiki.py GabrieleMessina/qutes_lang artifacts/wiki-publication in a dedicated Wiki clone, verified 15 generated pages and all Wiki link targets, committed the output, ran sync again and confirmed an empty staged diff. Confirmed the remote Wiki HEAD was 44d06e247f23a883fcbd4938a9af46f3d8f4408a.
 
 GitHub REST release reads for tags 2.0.0, latest, and 2.0.1 returned 0, 0, and 6 uploaded assets respectively after removal. The original 2.0.0 notes compared equal. Inspect the three Analyze jobs in the CodeQL run for each qutes2.0 revision.
+
+The focused compiler suite passed 20 tests covering relative phase, resource ownership, search and width. The first full run exposed three diagram marker regressions. Transparent lexical blocks restore those diagram markers.

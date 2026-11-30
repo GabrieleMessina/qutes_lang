@@ -222,6 +222,11 @@ class DiagramBuilder:
         self.raw(cursor, end, depth, label)
 
     def region(self, region, depth):
+        # Lexical blocks group report rows. Keep the existing circuit folding
+        # and zero-operation cleanup markers unless a block was requested.
+        if region.kind == "block" and region.id not in self.selected:
+            self.contents(region.id, region.operation_start, region.operation_end, depth)
+            return
         if region.id in self.selected:
             requested = self.options["unfold"]
             depth = "all" if "all" in (depth, requested) else max(depth, requested)

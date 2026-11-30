@@ -1,5 +1,9 @@
 # Current status
 
+## Resources 2.0.2
+
+The independent Resources candidate adds compile-only analysis, source attribution, explicit basis metrics, and optional Clifford+T synthesis. The portable release and playground must share the verified compiler revision. See the [resource reference](../reference/resources.md).
+
 [Qutes 2.0.1](https://github.com/GabrieleMessina/qutes_lang/releases/tag/2.0.1) distributes the CLI for Windows x64, macOS ARM64 and x64, and Linux ARM64 and x64. All five archives use compiler commit `1c560fd`, Python 3.12.16, Pillow 13.0.0, fontTools 4.68.0, and the ABC example alphabet. The [2.0.0 release](https://github.com/GabrieleMessina/qutes_lang/releases/tag/2.0.0) retains its release notes and points users to 2.0.1. Its superseded assets and the six binaries attached to the historical Latest Build prerelease were removed.
 
 - [Tutorial](https://qutes-lang.web.app/tutorial), [playground](https://qutes-lang.web.app/play) and [platform downloads](https://qutes-lang.web.app/downloads).

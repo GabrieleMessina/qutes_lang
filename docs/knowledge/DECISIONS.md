@@ -343,3 +343,5 @@ Use GitHub-readable Markdown in qutes_lang as the canonical public reference. Th
 Publish the manual in the Wiki tab from the same Markdown as the website. Treat the Wiki checkout as generated output, replacing old pages and removing pages dropped from the manual. No bookmark redirects.
 
 Scan JavaScript alongside Python and Actions on the production branch because the shared editor and VS Code extension now ship JavaScript. Retain the 2.0.0 release notes when retiring its downloads.
+
+Resources follows the published compiler line as 2.0.2. The website loads the shared compiler’s synthesis dependencies only on request.
