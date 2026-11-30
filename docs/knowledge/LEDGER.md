@@ -992,3 +992,5 @@ Implemented a production-branch Wiki publication workflow and generated the init
 Removed the five superseded 2.0.0 archives and their checksum list, and six Latest Build binaries. Compared the 2.0.0 notes before and after removal. Expanded the existing CodeQL language matrix for the shipped editor sources.
 
 Backported bounded measurement-branch evolution for project test manifests on the 2.0 line. Implemented decoded outputs, correlations, cleanup boundaries, register inspection, equivalence and compiler resource checks. The registers starter and solution return the same value, so the suite also checks the high qubit.
+
+Verified the companion website against the local compiler implementation commit f9ac839. The two starters failed their respective learning objectives and both solutions passed. Complete reports matched between the packaged browser grader and the CLI API for all four programs.

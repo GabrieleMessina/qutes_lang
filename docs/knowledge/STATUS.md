@@ -41,3 +41,5 @@ The local public manual now includes 14 reference topics. Source lives under doc
 The GitHub Wiki home and all 14 public reference topics now mirror the Markdown manual. Edit docs/README.md and docs/reference/ on qutes2.0 for ongoing publication.
 
 This feature branch adds exact user-program tests and the registers and Qiskit tutorial suites. See [user-program tests](../reference/program-tests.md) for the CLI, API, and bounds.
+
+The companion website branch builds its editor and tutorial from the pinned source archive. The feature is local. Its branch base was the released 2.0 line at 6f934f8; the remote-tracking branch advanced during verification.

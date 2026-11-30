@@ -184,4 +184,4 @@ For future manual revisions, review the Wiki publication run after merge; use it
 
 For editor changes, inspect the JavaScript/TypeScript, Python and Actions results in CodeQL. For current native downloads use the six assets on tag 2.0.1.
 
-User-program tests. Verify the shared grader in the companion website branch against the pinned compiler feature commit before integration.
+User-program tests (DONE). Language tests, installed CLI, and both browser exercise edits are verified locally. Integration requires publishing the compiler revision before the companion website can fetch its source archive remotely.
