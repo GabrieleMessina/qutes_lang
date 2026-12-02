@@ -166,6 +166,10 @@ T052 DONE locally: tutorial resources and workbook files renamed, source pin reb
 
 T054 DONE. Published 2.0.1, verified all five public archive digests and build receipts, and ran the public tutorial and download checks on preview and production. Both release branches enforce pull requests and required checks. The earlier website publisher and shared credential are retired.
 
+T055 DONE. Tested both website destinations through real pushes to the new development branch and the protected production branch. Use qutes2.0-dev for the next preview and merge the reviewed change into qutes2.0 to go live.
+
+T056 DONE. All three merged CodeQL push runs passed and GitHub stored the expected analysis categories at their merge commits.
+
 T-editor (DONE). Build and compare the CodeMirror editors and offline VS Code packages, verify all five on native extension hosts, and review the local circuit inspector and conservative two-Hadamard report before publication.
 
 T-editor checkpoint. Website developer tools are live at website merge `8b2f29d`. Submitted all five 2.0.6 packages under `GabrieleMessina.qutes`, verified each public file's SHA-256, and merged README PR #107. Windows Marketplace validation was pending when the owner asked to stop waiting. On a future verification request, check for the `validated` flag on `win32-x64` and try an ordinary install in an isolated VS Code profile. The other four targets passed Marketplace validation.
@@ -183,6 +187,8 @@ Review the full local reference before publishing the language revision and webs
 For future manual revisions, review the Wiki publication run after merge; use its manual dispatch on qutes2.0 for an explicit resync.
 
 For editor changes, inspect the JavaScript/TypeScript, Python and Actions results in CodeQL. For current native downloads use the six assets on tag 2.0.1.
+
+User-program tests (DONE). Language tests, installed CLI, and both browser exercise edits are verified locally. Integration requires publishing the compiler revision before the companion website can fetch its source archive remotely.
 
 Resources release: verify browser/native report equality and five packaged executables before promoting the final website pin.
 

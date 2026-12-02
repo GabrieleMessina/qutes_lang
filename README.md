@@ -22,7 +22,11 @@ entangle(alice, bob);
 return [measure(alice), measure(bob)];
 ```
 
-Every shot returns a matching pair, either `[false, false]` or `[true, true]`. Try inserting `not(bob);` immediately before `return` and run again. Now the two measurements disagree on every shot. Open **Circuit** to see the extra gate, or **Qiskit Python** to download your edited circuit as a Python program you can run with Qiskit and Aer. [Bell source](examples/language/41_bell_gates.qut)
+Every shot returns a matching pair, either `[false, false]` or `[true, true]`. Try inserting `not(bob);` immediately before `return` and run again. Now the two measurements disagree on every shot. Open **Circuit** to see the extra gate, or **Qiskit** to download your edited circuit as a Python program you can run with Qiskit and Aer. [Bell source](examples/language/41_bell_gates.qut)
+
+## Test your own programs
+
+From a checkout with the test runner, run `python tools/qutes.py test my-suite.toml`. Use `--json` for per-assertion feedback. Start with the [suite format and runnable exercises](docs/reference/program-tests.md).
 
 ## Run and debug in VS Code
 

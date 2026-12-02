@@ -4,12 +4,12 @@ Choose the export according to what should happen when you change an input.
 
 | Export | What the file contains | Environment for running the file |
 | --- | --- | --- |
-| Playground **Qiskit Python** | Standalone circuit for the inputs used on the last run | Python with Qiskit and Qiskit Aer |
+| Playground **Qiskit** | Standalone circuit for the inputs used on the last run | Python with Qiskit and Qiskit Aer |
 | CLI `qutes build` | Circuit, embedded Qutes source, bound inputs and configuration | Python with Qutes, Qiskit and Qiskit Aer |
 
 ## Run the playground export
 
-Run the program, select **Qiskit Python**, and download the file. Run the following in the directory containing it. The exported file also lists its tested dependencies.
+Run the program, select **Qiskit**, and download the file. Run the following in the directory containing it. The exported file also lists its tested dependencies.
 
 ```sh
 python -m pip install qiskit==2.3.0 qiskit-aer==0.17.2

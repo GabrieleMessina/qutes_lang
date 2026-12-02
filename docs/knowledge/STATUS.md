@@ -26,6 +26,10 @@ The live workbook uses 17 chapters and three optional extensions. It runs bounde
 
 For compiler development, use Python 3.12 or 3.13 in a virtual environment and run `python tools/check.py -q`. For website development, run `npm ci`, build with `python scripts/build.py`, serve `dist/` and run `npm test`. The 50-example tour and editable study experiments live in this repository.
 
+For the next patch, merge through the protected branches, verify the portable build from the final compiler revision, then pin the website to that revision. Push website work to `qutes2.0-dev` for automatic preview, then merge into the protected `qutes2.0` branch for automatic production deployment. Each push builds and tests its own artifact, deploys to its branch's Firebase project and runs the hosted tutorial and download checks.
+
+CodeQL uses the branch-aware workflow on qutes2.0, development and main. Verify future changes against the destination branch's analysis categories.
+
 For a portable compiler update, verify the build from the final compiler revision before updating its website links. The website's `hosting.yml` workflow builds and tests every push to `qutes2.0`, deploys that artifact to production, then checks the hosted compiler, tutorial and downloads. A push to `qutes2.0-dev` follows the same process for the separate preview project.
 
 ## Website and desktop developer tools
@@ -47,3 +51,7 @@ Local public documentation preview starts with docs/README.md and docs/reference
 The local public manual now includes 14 reference topics. Source lives under docs/reference with docs/README.md as the navigation index. It is ready for website review.
 
 The GitHub Wiki home and all 14 public reference topics now mirror the Markdown manual. Edit docs/README.md and docs/reference/ on qutes2.0 for ongoing publication.
+
+The local qutes2.0 branch includes exact user-program tests and the registers and Qiskit tutorial suites. See [user-program tests](../reference/program-tests.md) for the CLI, API, and bounds.
+
+The companion website branch builds its editor and tutorial from the pinned source archive. Resource checks can count unbound parameterized circuits. Exact simulation requires concrete circuit parameters.

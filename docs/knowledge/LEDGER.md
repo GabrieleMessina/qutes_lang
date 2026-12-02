@@ -933,6 +933,10 @@ KB054. Protected both qutes2.0 branches with required checks and administrator e
 
 KB055 (2026-11-21). Released compiler 1c560fd as 2.0.1 after language PR 100 and the native verification matrix. Website PR 4 retired the default-branch publisher. Website PR 5 fixed both stale navigation expectations, pinned the exact compiler and asset names, and promoted the same tested artifact through an isolated preview project and production. Google required a fresh Firebase sign-in. The initial IAM write encountered account propagation and succeeded on retry. Disabled the old Google key and removed its repository secret after independent production verification. Re-read IAM to confirm the disable had propagated. All user-facing release steps completed.
 
+Website deployment (local qutes2.0 entry KB056). Website PR 6 changed Hosting to branch-based deployment. Restricted the GitHub preview environment to qutes2.0-dev and the Google identity of each environment to push events on its assigned branch and workflow. The production branch retained its required pull request and verify check. The preview push created a new Firebase release while the production release ID stayed the same.
+
+CodeQL rollout (local qutes2.0 entry KB057). Confirmed the default configuration included JavaScript throughout the repository. Staged the new workflow on three review branches, retired default setup, then merged language PRs 102, 103 and 104 after their scans passed. A transient connection failure interrupted one CLI progress monitor. Direct run and analyses API queries confirmed completion.
+
 KB056. Reused the released CLI semantic analysis and browser compiler. Generated syntax vocabularies, built the five target-specific candidates, and added phase-sensitive circuit report and scope tests. Clean VS Code installation exposed a Windows native import failure at a deeply nested runtime path. Shortened the extraction path and retained verification of the full SHA-256. The packaging-tool minimatch advisory was resolved using the patched development dependency.
 
 KB057. Clean-profile Windows VS Code now runs Bell offline after shortening the installation path. Fixed the missing playground circuit-starter link, immediate Enter acceptance of a visible completion, and selection of repeated loop gates. Added direct controlled-NOT construction using ordinary Qutes if syntax, and named the limitations of the first optimization report.
@@ -991,8 +995,18 @@ Implemented a production-branch Wiki publication workflow and generated the init
 
 Removed the five superseded 2.0.0 archives and their checksum list, and six Latest Build binaries. Compared the 2.0.0 notes before and after removal. Expanded the existing CodeQL language matrix for the shipped editor sources.
 
+Backported bounded measurement-branch evolution for project test manifests on the 2.0 line. Implemented decoded outputs, correlations, cleanup boundaries, register inspection, equivalence and compiler resource checks. The registers starter and solution return the same value, so the suite also checks the high qubit.
+
+Verified the companion website against the local compiler implementation commit f9ac839. The two starters failed their respective learning objectives and both solutions passed. Complete reports matched between the packaged browser grader and the CLI API for all four programs.
+
 Added compile-only circuit accounting from wire intervals, source regions and labeled search lowering. CLI and browser use one basis decomposition and synthesis path.
 
 ## Parameterized circuit experiments
 
 The parser treats `param` contextually. Construction records shared arithmetic expressions as references to earlier steps. In-memory and CLI-generated circuits emit native Qiskit parameters. Each sweep validates every point, transpiles once and decodes each experiment in order. Integrated the shared Qiskit emitter and search-gate metadata from the 2.0.2 branch.
+
+Merged origin/qutes2.0 through 659a57b into the user-program tests branch. Exact checks now report an unbound circuit parameter as not evaluated and allow resource assertions in the same case to finish.
+
+Updated the Bell quickstart, playground reference and three tutorial passages to use the one-word Qiskit tab label.
+
+Merged feature/user-program-tests into local qutes2.0. The merge retains both the deployment and CodeQL history from the release branch and the compiler, editor, and tutorial history from the feature branch.

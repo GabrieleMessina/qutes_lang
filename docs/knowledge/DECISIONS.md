@@ -318,6 +318,10 @@ Use tutorial for the shared resource folder and workbook for the website rendere
 
 D110 (user). Publish five patched 2.0.1 archives on a new release and retain the earlier release URLs. Use protected pull requests for both release branches.
 
+Website deployment (local qutes2.0 decision D111, user). Website pushes and merges to qutes2.0 publish to production. Use qutes2.0-dev for automatic preview. Pull requests validate, and the merge triggers the destination deployment.
+
+Initial CodeQL coverage (local qutes2.0 decision D112, user). Scan Python and GitHub Actions on qutes2.0 and retain JavaScript scanning on development. Preserve main coverage during the move from repository-wide default setup to a workflow.
+
 D111 (user). Share compiler-backed diagnostics and completion rules between the browser and desktop editors. Keep one Marketplace identity with five offline packages. Review locally before any publication. D112 (implementation). Embed the checksum-pinned native release archive in each VSIX and unpack it on demand. Limit graphical edits to uniquely mapped top-level qubit calls; show source and provenance for other operations. Preview adjacent Hadamard cancellations without modifying the running program.
 
 D113 (implementation). VS Code Run and Debug launches the same complete circuit simulation as the toolbar. It supports cancellation and Debug Console output. Source-level stepping and breakpoints require separate simulator support. Version the extension update as 2.0.2 so existing installations can upgrade while reusing the verified 2.0.1 compiler.
@@ -343,6 +347,8 @@ Use GitHub-readable Markdown in qutes_lang as the canonical public reference. Th
 Publish the manual in the Wiki tab from the same Markdown as the website. Treat the Wiki checkout as generated output, replacing old pages and removing pages dropped from the manual. No bookmark redirects.
 
 Scan JavaScript alongside Python and Actions on the production branch because the shared editor and VS Code extension now ship JavaScript. Retain the 2.0.0 release notes when retiring its downloads.
+
+User-program tests (user decision). Target the released 2.0 line, use exact probabilities and observable-output equivalence for declared inputs, and report simulation limits as unevaluated checks. Share the CLI grader with two tutorial chapters.
 
 Resources follows the published compiler line as 2.0.2. The website loads the shared compiler’s synthesis dependencies only on request.
 
