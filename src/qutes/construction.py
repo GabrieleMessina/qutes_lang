@@ -17,6 +17,7 @@ from qutes.numeric import RANK, convert, divide, finite
 from qutes.references import Cell, ElementCell, ArrayObject, ArrayView
 from qutes.preparation import validate as validate_preparation, work_bound as preparation_work
 from qutes import support
+from qutes.parameters import ExpressionStep, ParameterRef
 
 
 @dataclass(frozen=True)
@@ -28,6 +29,7 @@ class Program:
     evaluation_steps: int
     loop_iterations: int
     cleanup_verified: bool = False
+    parameter_steps: tuple[ExpressionStep, ...] = ()
 
 
 class Returned(Exception):
@@ -64,6 +66,7 @@ class Constructor:
         self.array_supports: dict[int, tuple[support.Support, ...]] = {}
         self.global_ids = {symbol.id for symbol in program.globals}
         self.input_values = {}
+        self.parameter_steps = []
 
     def fail(self, code, message, node):
         raise DiagnosticError(code, message, node.span)
@@ -339,7 +342,13 @@ class Constructor:
         if entry.return_type != ir.Type("void") and result is None:
             self.fail("Q2005", "script ended without a value", entry)
         return Program(self.program, ir.Block(entry.body.span, tuple(self.output)), result,
-                       resolved, self.steps, self.iterations)
+                       resolved, self.steps, self.iterations, parameter_steps=tuple(self.parameter_steps))
+
+    def parameter_value(self, expression, operator, *operands):
+        index = len(self.parameter_steps)
+        self.parameter_steps.append(ExpressionStep(operator, operands, expression.span))
+        return ir.Expression(expression.span, ir.Type("float"), ir.Stage.PARAMETER,
+                             "parameter_value", value=ParameterRef(index))
 
     def rebuild(self, source, arguments, *, shape=None):
         dependencies = frozenset().union(*(argument.dependencies for argument in arguments))
@@ -382,8 +391,8 @@ class Constructor:
             for i, argument in enumerate(expression.arguments):
                 if name == "phase" and i == 1:
                     value = self.expression(argument)
-                    if value.stage != ir.Stage.STATIC:
-                        self.fail("Q2003", "phase angle must be known during construction", argument)
+                    if value.stage not in {ir.Stage.STATIC, ir.Stage.PARAMETER}:
+                        self.fail("Q2003", "phase angle requires a construction value or circuit parameter", argument)
                 else:
                     cell = self.location(argument)
                     self.check_write(cell, argument)
@@ -508,6 +517,12 @@ class Constructor:
                 if (operator == "&&" and not left.value) or (operator == "||" and left.value):
                     return self.literal(expression, left.value)
             right = self.expression(expression.arguments[1])
+            if ir.Stage.PARAMETER in {left.stage, right.stage}:
+                if operator not in {"+", "-", "*", "/"} or expression.type != ir.Type("float"):
+                    self.fail("Q2003", "unsupported use of a circuit parameter", expression)
+                if operator == "/" and right.stage == ir.Stage.STATIC and right.value == 0:
+                    self.fail("Q4001", "division by zero", expression)
+                return self.parameter_value(expression, operator, left.value, right.value)
             if left.stage == right.stage == ir.Stage.STATIC:
                 return self.classical_binary(expression, operator, left.value, right.value)
             if ir.Stage.RUNTIME in {left.stage, right.stage} and operator in {"+", "-", "*", "/", "%"}:
@@ -519,6 +534,8 @@ class Constructor:
             return result
         if op.startswith("unary:"):
             operand = self.expression(expression.arguments[0])
+            if operand.stage == ir.Stage.PARAMETER:
+                return operand if op == "unary:+" else self.parameter_value(expression, "neg", operand.value)
             if operand.stage != ir.Stage.STATIC:
                 result = self.rebuild(expression, (operand,))
                 if expression.type == ir.Type("quint"):
@@ -545,6 +562,8 @@ class Constructor:
             self.validate_quantum_constant(value.value, expression.type, expression)
             return self.rebuild(expression, (value,), shape=value.shape)
         if op == "array":
+            if any(argument.stage == ir.Stage.PARAMETER for argument in arguments):
+                self.fail("Q2003", "array elements cannot depend on circuit parameters", expression)
             if all(argument.stage == ir.Stage.STATIC for argument in arguments) and not expression.type.quantum:
                 return self.literal(expression, tuple(argument.value for argument in arguments))
             return self.rebuild(expression, arguments, shape=len(arguments))
@@ -741,7 +760,9 @@ class Constructor:
     def statement(self, statement):
         self.step(statement)
         op = statement.op
-        if op == "input":
+        if op == "circuit_parameter":
+            self.bind(statement.symbol.id, self.parameter_value(statement, "name", statement.symbol.name))
+        elif op == "input":
             value = self.input_values[statement.symbol.id]
             self.bind(statement.symbol.id, self.array_value(value, statement.symbol.name) if value.type.array else value)
         elif op == "let":
@@ -788,6 +809,8 @@ class Constructor:
                     self.array_shapes[backing.symbol.id] = tuple(shapes)
             else:
                 updated = value
+            if isinstance(cell, ElementCell) and updated.stage == ir.Stage.PARAMETER:
+                self.fail("Q2003", "array elements cannot depend on circuit parameters", statement)
             cell.value = updated
             if target_source.op == "load":
                 if target.type.quantum and target.type.array:

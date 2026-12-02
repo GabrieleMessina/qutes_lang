@@ -3,6 +3,7 @@ from dataclasses import replace
 import difflib
 
 from qutes.diagnostics import DiagnosticError
+from qutes.parameters import symbolic_values
 from qutes.gates import Measurement
 from qutes.provenance import cleanup_annotations
 from qutes.qiskit_backend import append_gate, named_circuit
@@ -51,6 +52,7 @@ class DiagramBuilder:
         self.impure_prefix = [0]
         for op in self.program.operations:
             self.impure_prefix.append(self.impure_prefix[-1] + int(isinstance(op, Measurement) or bool(op.classical_controls or op.conditions)))
+        self.parameter_values = symbolic_values(self.program.parameter_steps, self.program.operations)
         self.annotations = cleanup_annotations(self.program)
         self.annotation_by_region = {annotation["region"]: annotation for annotation in self.annotations}
         self.available = {r.kind for r in self.regions} | {r.label for r in self.regions if r.kind == "function"}
@@ -159,7 +161,7 @@ class DiagramBuilder:
         # Let the existing backend construct the exact classical condition, then
         # decompose its body in-place on this fresh, presentation-only circuit.
         before = len(self.circuit.data)
-        append_gate(self.circuit, operation)
+        append_gate(self.circuit, operation, self.parameter_values)
         added = list(self.circuit.data[before:])
         del self.circuit.data[before:]
         for item in added:
@@ -197,7 +199,7 @@ class DiagramBuilder:
             self.tick(1 + len(op.bits))
             append_gate(local, replace(op, targets=tuple(mapping[b] for b in op.targets),
                 inputs=tuple(mapping[b] for b in op.inputs),
-                controls=tuple((mapping[b], value) for b, value in op.controls)))
+                controls=tuple((mapping[b], value) for b, value in op.controls)), self.parameter_values)
         self.circuit.append(local.to_gate(label=label), bits)
 
     def raw(self, start, end, depth, label=None):
@@ -222,6 +224,11 @@ class DiagramBuilder:
         self.raw(cursor, end, depth, label)
 
     def region(self, region, depth):
+        # Lexical blocks group report rows. Keep the existing circuit folding
+        # and zero-operation cleanup markers unless a block was requested.
+        if region.kind == "block" and region.id not in self.selected:
+            self.contents(region.id, region.operation_start, region.operation_end, depth)
+            return
         if region.id in self.selected:
             requested = self.options["unfold"]
             depth = "all" if "all" in (depth, requested) else max(depth, requested)

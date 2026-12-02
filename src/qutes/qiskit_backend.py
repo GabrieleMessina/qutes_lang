@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from qutes.backend_ops import applications
+from qutes.parameters import ParameterRef, symbolic_values
 from qutes.gates import Gate, Measurement
 
 
@@ -32,7 +33,7 @@ def classical_expression(predicate, circuit):
     return values[0]
 
 
-def append_gate(circuit, operation: Gate):
+def append_gate(circuit, operation: Gate, values=()):
     from qiskit.circuit.library import HGate, ModularAdderGate, SwapGate, XGate, RYGate, PhaseGate
 
     if operation.conditions or operation.classical_controls:
@@ -45,7 +46,7 @@ def append_gate(circuit, operation: Gate):
             tests = [expr.logic_and(tests[i], tests[i + 1]) if i + 1 < len(tests) else tests[i]
                      for i in range(0, len(tests), 2)]
         with circuit.if_test(tests[0]):
-            append_gate(circuit, replace(operation, conditions=(), classical_controls=()))
+            append_gate(circuit, replace(operation, conditions=(), classical_controls=()), values)
         return
 
     for application in applications(operation):
@@ -54,7 +55,10 @@ def append_gate(circuit, operation: Gate):
             if application.inverse:
                 gate = gate.inverse()
         elif application.kind in {"ry", "phase"}:
-            gate = {"ry": RYGate, "phase": PhaseGate}[application.kind](application.angle)
+            angle = application.angle
+            if isinstance(angle, ParameterRef):
+                angle = angle.resolve(values)
+            gate = {"ry": RYGate, "phase": PhaseGate}[application.kind](angle)
         else:
             gate = {"x": XGate, "h": HGate, "swap": SwapGate}[application.kind]()
         if application.controls:
@@ -88,14 +92,15 @@ def named_circuit(qubit_count, classical_bit_count, registers=()):
 
 
 def emit_operations(qubit_count: int, classical_bit_count: int,
-                    operations: tuple[Gate | Measurement, ...] | list[Gate | Measurement], *, registers=()):
+                    operations: tuple[Gate | Measurement, ...] | list[Gate | Measurement], *, registers=(), parameter_steps=()):
     """Emit scheduled operations, including explicit measurements and snapshot use."""
     from qiskit import QuantumCircuit
 
+    values = symbolic_values(parameter_steps, operations)
     circuit = named_circuit(qubit_count, classical_bit_count, registers)
     for operation in operations:
         if isinstance(operation, Measurement):
             circuit.measure(operation.qubits, operation.classical_bits)
         else:
-            append_gate(circuit, operation)
+            append_gate(circuit, operation, values)
     return circuit

@@ -35,6 +35,12 @@ def main():
         cli = json.loads(result.stdout)
         assert cli["outcomes"] == [{"value": [2, 3], "count": 8, "probability": 1.0}]
         compilation = compile_source(source.read_text(), inputs={"start": 2}, config=CompilerConfig(quint_bits=3))
+        manifest = folder / "suite.toml"
+        manifest.write_text("[[case]]\nname='installed runner'\nsource='smoke.qut'\n"
+                            "inputs={start=2}\n[[case.assert]]\nresult=[2,3]\n", encoding="utf-8")
+        tested = subprocess.run([sys.executable, "-I", "-m", "qutes", "test", str(manifest), "--json"],
+                                cwd=folder, capture_output=True, text=True, check=True)
+        assert json.loads(tested.stdout)["cases"][0]["assertions"][0]["status"] == "passed"
         circuit, _ = compilation.build()
         assert all(register.name == "n" or register.name.startswith("n_") for register in circuit.qregs)
         assert circuit.cregs[0].name == "before"

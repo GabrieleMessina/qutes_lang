@@ -933,6 +933,80 @@ KB054. Protected both qutes2.0 branches with required checks and administrator e
 
 KB055 (2026-11-21). Released compiler 1c560fd as 2.0.1 after language PR 100 and the native verification matrix. Website PR 4 retired the default-branch publisher. Website PR 5 fixed both stale navigation expectations, pinned the exact compiler and asset names, and promoted the same tested artifact through an isolated preview project and production. Google required a fresh Firebase sign-in. The initial IAM write encountered account propagation and succeeded on retry. Disabled the old Google key and removed its repository secret after independent production verification. Re-read IAM to confirm the disable had propagated. All user-facing release steps completed.
 
-KB056. Website PR 6 changed Hosting to branch-based deployment. Restricted the GitHub preview environment to qutes2.0-dev and the Google identity of each environment to push events on its assigned branch and workflow. The production branch retained its required pull request and verify check. The preview push created a new Firebase release while the production release ID stayed the same.
+Website deployment (local qutes2.0 entry KB056). Website PR 6 changed Hosting to branch-based deployment. Restricted the GitHub preview environment to qutes2.0-dev and the Google identity of each environment to push events on its assigned branch and workflow. The production branch retained its required pull request and verify check. The preview push created a new Firebase release while the production release ID stayed the same.
 
-KB057. Confirmed the default configuration included JavaScript throughout the repository. Staged the new workflow on three review branches, retired default setup, then merged language PRs 102, 103 and 104 after their scans passed. A transient connection failure interrupted one CLI progress monitor. Direct run and analyses API queries confirmed completion.
+CodeQL rollout (local qutes2.0 entry KB057). Confirmed the default configuration included JavaScript throughout the repository. Staged the new workflow on three review branches, retired default setup, then merged language PRs 102, 103 and 104 after their scans passed. A transient connection failure interrupted one CLI progress monitor. Direct run and analyses API queries confirmed completion.
+
+KB056. Reused the released CLI semantic analysis and browser compiler. Generated syntax vocabularies, built the five target-specific candidates, and added phase-sensitive circuit report and scope tests. Clean VS Code installation exposed a Windows native import failure at a deeply nested runtime path. Shortened the extraction path and retained verification of the full SHA-256. The packaging-tool minimatch advisory was resolved using the patched development dependency.
+
+KB057. Clean-profile Windows VS Code now runs Bell offline after shortening the installation path. Fixed the missing playground circuit-starter link, immediate Enter acceptance of a visible completion, and selection of repeated loop gates. Added direct controlled-NOT construction using ordinary Qutes if syntax, and named the limitations of the first optimization report.
+
+KB058. Exercised both desktop editors using the actual installed extension and a clean profile. On Linux with an intentionally empty editor PATH, GNU tar needs its system gzip for bootstrap. Scoped the system search path to extraction. The Debian desktop test passed after the correction. Verified the two actual tokenizers against all 50 tour examples. Website f9bd96c preserves public browser paths and adds the circuit builder and report. The full browser suite passed after fixing the missing sketch link, point-style JSON diagnostics and the loop selection event. Local branches and artifacts only.
+
+KB059. Website 2569cad adds an explicit source mark while keyboard focus stays on a circuit gate. The browser assertion checks the visible marked text as well as the document selection. Fast-forwarded the local review branch in the regular website repository to the tested preview checkout.
+
+KB060. The owner authorized native GitHub verification on a temporary language-only branch. Pushed a2af516 to codex/verify-editor-native. All five desktop extension installations passed run 44951396964 and the parallel compiler matrix passed run 44951396920. Website branch 2569cad and Marketplace publication remain for local review.
+
+KB061. Installed the verified Windows x64 VSIX in the owner's regular VS Code and opened the canonical Bell example. Reproduced the browser's pale diagnostic on a pale background in dark mode. Website review commit e148d06 gives popups the active theme's text and surface colors and makes the diagnostic code easier to read. Both local website review branches include the fix.
+
+KB062. The editor toolbar ran Qutes, but the Run and Debug sidebar offered to search the Marketplace. Registered a Qutes run session that calls the same simulator and supports Stop. The Windows extension update needed a window reload before the existing Bell window picked it up. After reloading, clicking the sidebar button produced both matching Bell outcomes in the Debug Console.
+
+KB063. Added line breakpoints, Step In/Over/Out, Continue, call frames and joint-state inspection. The worker bundles the compiler, parser and the same pinned Pyodide version used by the browser editor. Initial offline npm installation missed its local cache; installed the pinned dependency normally. Corrected the first tour probe to read UTF-8 and use each example's inputs and configuration. Synthesized search internals step with their enclosing expression. Installed the Windows package and left the regular VS Code window paused at Bell line 7 with the initial state visible.
+
+KB064. Captured source bindings at debugger stops and mapped them to physical wires and already available classical values. Bell now labels the rightmost digit Alice and the leftmost digit Bob. Verified a helper with renamed parameters, reused wires, and scope exit. Installed 2.0.4 in the regular Windows VS Code profile and paused at line 3 with both variable groups expanded. The local editor shows two equally likely states after the Hadamard.
+
+KB065. Reused the simulator's computational-basis measurement weights to show P(0) and P(1) beside each allocated single qubit. Calculation uses the full joint state, shares results across aliases and leaves the shot untouched. In the regular VS Code window the step icons were on the floating toolbar, with Step Out dimmed at script level. Clicked Step Into and Step Over in the updated session and left both probability views expanded at Bell line 3.
+
+KB066. Shared the compiler's typed snapshot layout with the debugger to decode measurement probabilities at source stops. Added expandable, paged outcomes for numeric and text registers and arrays, retaining source-frame aliases and physical wire order. The owner's Bell experiment now observes the integer increment and array in the current working copy. For installed tests, staged the committed Bell fixture separately to preserve the owner's ongoing edits. A separate review window for the weighted preparation example opened in Restricted Mode. Trusted isolated VS Code hosts exercised the debugger.
+
+KB067. Froze language commit ea40fdfeceb1d039eaca886eac05324a7dbfb0a8 for extension 2.0.6 RC1 on codex/verify-editor-2.0.6-rc1. Run 45009272870 installed the correct VSIX on all five native targets and each log recorded two successful VS Code test hosts. Compiler run 45009272871 also passed on the same commit. The verification branch was the only remote update made for this batch. Website work and public distribution await the owner.
+
+KB068. Updated the local website source pin from efd784f to the frozen ea40fdf and saved the tested build configuration as website commit 8265174. Compared the GitHub source archive with a local Git archive and checked all 49 Python compiler modules in the served bundle. Verified the Bell diagnostic and recovery, constructing Bell with the graphical editor, and previewing the cancellation of adjacent Hadamards. The full local suite and independent Qiskit exports passed (V067). The regular website checkout now has the same local review branch revision and remains on dev. The local preview is available for owner review.
+
+KB069. Published the reviewed website after the owner authorized production. PR #14 passed the required full suite and merged as 8b2f29d. GitHub auto-merge was disabled, so the normal protected merge ran after verification. The merged file tree matched the reviewed 8265174 exactly. The production workflow deployed to qutes-lang.web.app and verified the changed compiler, cache behavior, Grover tutorial and download links. A separate Chromium session against the live site checked editor feedback, constructing Bell, previewing a cancelling pair of Hadamards, and running exported Python independently. Marketplace publication stays pending.
+
+KB070. Checked the SHA-256 of each 2.0.6 VSIX against V066. The existing publisher initially offered universal version 1.2.1. The owner signed in to Chrome, and the five exact candidate files were submitted through Update on the existing `GabrieleMessina.qutes` listing. The dashboard identified Windows x64, macOS Apple Silicon and Intel, and Linux x64 and ARM64 alongside the older universal package. The historical workflow on `main` builds from source, so it was unsuitable for promoting already-tested artifacts. Opened language README PR #107 with installation steps and a Bell run and debugging exercise. All its required checks passed.
+
+The public gallery then returned all five platform variants for 2.0.6. Downloaded each VSIX independently and matched its entire SHA-256 to V066. Merged README PR #107 as `1cd9da6` and verified the default branch README blob. Desktop VS Code's cached latest feed initially returned only the two macOS packages for 2.0.6, and an ordinary fresh Windows install selected the previous universal version. The gallery API already served the correct Windows package during this interval.
+
+The gallery's validated-only response included both macOS targets and both Linux targets. Windows x64 had flag `none` with no failure message. Its package could be downloaded by version. An isolated Windows CLI install initially selected 1.2.1, and the version-specific install could not yet find 2.0.6. Stopped local polling when requested. Microsoft's own checks continue independently.
+
+KB071. Configured a dedicated `vscode-marketplace` GitHub environment restricted to branch `qutes2.0` with zero deployment reviewers. The owner completed the one-time Marketplace Trusted Publishing setup for `ci.yml`. Added a release job behind the existing compiler matrix and reusable five-platform installation tests. A retry preflights already submitted targets by full-file checksum and uploads only missing files. The first integration of the existing 2.0.6 sources exercises authentication without publishing.
+
+A read-only replay of the retry path caught a mismatch from a generic Marketplace download URL. Switched to each version entry's own VSIX asset URL. Replayed against all five public 2.0.6 files with the upload command disabled. The helper recognized all five exact duplicates and rejected a damaged test receipt.
+
+[PR #108](https://github.com/GabrieleMessina/qutes_lang/pull/108) merged as `9f81836`. The protected-branch workflow passed all four compiler checks and five native tests. The publisher job then verified all five VSIX files and exchanged the GitHub identity for a Microsoft credential without a reviewer. The setup run skipped the upload step for 2.0.6 (V070).
+
+KB072. Cleaned up the PR #108 branch at the owner's request. Its GitHub ref was already absent. Removed its merged local branch and stale tracking entry. Reviewed other branches, artifacts and workflows in both repositories without deleting them. The earlier Marketplace publisher still exists on the language repository's main, development, C# migration and two's-complement improvement branches. The website has one release workflow. See V071.
+
+KB073. Removed the candidate workflow's branch push trigger and verified the release and manual entry points. Checked the tips of `codex/publish-readme-201`, `codex/verify-editor-native` and `codex/verify-editor-2.0.6-rc1` against `qutes2.0`, then deleted them with exact-tip leases. The 2024 publisher had 15 deployment records. Marking its last active deployment inactive preserved history but left its name visible on the repository home page.
+
+The owner chose the historical `vscode-extension` name. Restored the one provisional status reassignment and archived the 15 original deployment records and their statuses locally. Changed the environment's single branch rule from `main` to `qutes2.0` and selected it in CI. The single `vscode-marketplace` setup deployment authenticated without uploading a release.
+
+Created the public reference index and first measurement page. Audited measurement semantics against the guide, specification, snapshot example and CLI runs. Linked the new index from the root README.
+
+Added typed measurement signatures to the public reference. Checked the value parameter against the editor vocabulary and return type and shape against the semantic checker.
+
+Simplified the measurement reference to one return-type-first signature. QuantumType and ClassicalType denote corresponding types. Removed the repetitive scalar signatures and return table.
+
+Expanded the single-source documentation across first use, types, control flow, collections, built-ins, measurement, cleanup, inputs, debugger, CLI, exports and diagnostics. The old guide and walkthrough now direct readers to the public reference. Reviewed the compiler vocabulary, grammar, configuration and release CLI.
+
+Implemented a production-branch Wiki publication workflow and generated the initial Wiki revision 44d06e2. It replaces the old features pages and footer with the canonical manual. Repeated generation produced no diff.
+
+Removed the five superseded 2.0.0 archives and their checksum list, and six Latest Build binaries. Compared the 2.0.0 notes before and after removal. Expanded the existing CodeQL language matrix for the shipped editor sources.
+
+Backported bounded measurement-branch evolution for project test manifests on the 2.0 line. Implemented decoded outputs, correlations, cleanup boundaries, register inspection, equivalence and compiler resource checks. The registers starter and solution return the same value, so the suite also checks the high qubit.
+
+Verified the companion website against the local compiler implementation commit f9ac839. The two starters failed their respective learning objectives and both solutions passed. Complete reports matched between the packaged browser grader and the CLI API for all four programs.
+
+Added compile-only circuit accounting from wire intervals, source regions and labeled search lowering. CLI and browser use one basis decomposition and synthesis path.
+
+## Parameterized circuit experiments
+
+The parser treats `param` contextually. Construction records shared arithmetic expressions as references to earlier steps. In-memory and CLI-generated circuits emit native Qiskit parameters. Each sweep validates every point, transpiles once and decodes each experiment in order. Integrated the shared Qiskit emitter and search-gate metadata from the 2.0.2 branch.
+
+Merged origin/qutes2.0 through 659a57b into the user-program tests branch. Exact checks now report an unbound circuit parameter as not evaluated and allow resource assertions in the same case to finish.
+
+Updated the Bell quickstart, playground reference and three tutorial passages to use the one-word Qiskit tab label.
+
+Merged feature/user-program-tests into local qutes2.0. The merge retains both the deployment and CodeQL history from the release branch and the compiler, editor, and tutorial history from the feature branch.

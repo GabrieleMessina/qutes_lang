@@ -1,4 +1,4 @@
-name: Portable Qutes 2.0.1
+name: Portable Qutes 2.0.2
 on:
   workflow_dispatch:
     inputs:
@@ -38,7 +38,7 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-22.04
-    concurrency: qutes-2-0-1-release-assets
+    concurrency: qutes-2-0-2-release-assets
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:

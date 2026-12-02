@@ -65,6 +65,9 @@ class Builder(QutesVisitor):
         return ast.Program(self.span(ctx), tuple(item for item in items if isinstance(item, ast.Function)),
                            tuple(item for item in items if not isinstance(item, ast.Function)))
 
+    def visitCircuitParameter(self, ctx):
+        return ast.CircuitParameter(self.span(ctx), self.visit(ctx.type_()), ctx.name.text)
+
     def visitInputDeclaration(self, ctx):
         return ast.Input(self.span(ctx), self.visit(ctx.type_()), ctx.IDENT().getText())
 
