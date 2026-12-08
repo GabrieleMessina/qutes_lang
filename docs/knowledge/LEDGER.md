@@ -1010,3 +1010,5 @@ Merged origin/qutes2.0 through 659a57b into the user-program tests branch. Exact
 Updated the Bell quickstart, playground reference and three tutorial passages to use the one-word Qiskit tab label.
 
 Merged feature/user-program-tests into local qutes2.0. The merge retains both the deployment and CodeQL history from the release branch and the compiler, editor, and tutorial history from the feature branch.
+
+2026-12-08. Dependabot #30 traced to the exact minimatch 11.0.1 override for `@vscode/vsce`. Updated the override and its npm lock entry to 11.0.11. The clean install, npm audit, editor tests and packaging file-list check passed.

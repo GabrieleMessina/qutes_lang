@@ -34,6 +34,8 @@ For a portable compiler update, verify the build from the final compiler revisio
 
 ## Website and desktop developer tools
 
+The VS Code packaging tool now pins minimatch 11.0.11. After the change reaches `qutes2.0`, confirm that GitHub closes [Dependabot alert #30](https://github.com/GabrieleMessina/qutes_lang/security/dependabot/30).
+
 The public website uses the shared language service in the playground, workbook and practice labs. All five 2.0.6 VSIX downloads from the [existing Marketplace listing](https://marketplace.visualstudio.com/items?itemName=GabrieleMessina.qutes) matched the tested files in V066. Microsoft marked both macOS and Linux architectures validated. Windows x64 was still in review at the last check, and a clean Windows install selected 1.2.1. Live polling stopped at the owner's request. The [language README](../../README.md#run-and-debug-in-vs-code) covers installation and debugging Bell.
 
 All five 2.0.6 RC1 extension packages from `ea40fdf` passed native installation and debugging in workspace and single-file sessions on Windows x64, macOS Intel and Apple Silicon, and Linux x64 and ARM64. The debugger shows qubit probabilities and expandable distributions for signed integers, characters, strings and small quantum arrays. [Native package verification](https://github.com/GabrieleMessina/qutes_lang/actions/runs/45009272870).
