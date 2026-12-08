@@ -886,3 +886,5 @@ On Windows with Python 3.12.16, `python tools/check.py -q tests/test_program_sui
 For the Qiskit tab rename on Windows, `python -m json.tool resources/lessons/tutorial/course.json` validated the updated course data and `git diff --check` passed.
 
 For the local qutes2.0 merge of feature/user-program-tests, `python tools/check.py -q` passed all 1,167 tests on Windows with Python 3.12.16 and the pinned synthesis dependencies. Qiskit and Pillow emitted four deprecation warnings. The merged tree matches the feature commit outside docs/knowledge.
+
+Dependabot #30 (Windows, Node 22.19.0, npm 10.9.3). In `qutes-vscode`, `npm ci --ignore-scripts --no-audit --no-fund` succeeded, `npm ls minimatch --all` showed only 11.0.11 under vsce 4.1.1, and `npm audit --package-lock-only --json` reported zero vulnerabilities. `node node_modules/@vscode/vsce/vsce ls --no-dependencies` listed the extension files. From the repository root, `node --test editors/language.test.mjs qutes-vscode/tests/highlighting.cjs` passed all four tests.

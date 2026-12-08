@@ -195,3 +195,7 @@ Resources release: verify browser/native report equality and five packaged execu
 ## Parameterized circuit experiments
 
 Implemented source parameters, native symbolic Qiskit export, ordered ideal/noisy sweeps, JSON bindings and the observable example.
+
+## VS Code packaging
+
+Dependabot #30 (ACTIVE). The patched dependency passed local verification. Confirm the alert closes after merge.
